@@ -1,6 +1,6 @@
 /**
  * buzzer.h - Buzzer control for XIAO nRF52840
- * Uses tone()/noTone() instead of ESP32 LEDC.
+ * Ikoka Nano: differential drive on NRF_PWM1 instead of ESP32 LEDC / tone().
  * Patterns and API identical to T3 remote.
  */
 
@@ -38,10 +38,10 @@ public:
   void update();
 
   bool isPlaying() const { return buzzerState != BUZZER_IDLE; }
+  void stopTone();
 
 private:
   void startTone(uint16_t frequency);
-  void stopTone();
   void playUpwardSweep(uint16_t startFreq, uint16_t endFreq, uint16_t durationMs);
   void playDownwardSweep(uint16_t startFreq, uint16_t endFreq, uint16_t durationMs);
 

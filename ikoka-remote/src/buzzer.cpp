@@ -4,8 +4,13 @@
  * All patterns identical to T3.
  *
  * Ikoka Nano: the J4 piezo has a pin per leg (D18/D19) instead of one buzzer
- * pin to ground. Drive is still single-ended -- tone() on BUZZER_PIN, the other
- * leg parked LOW as the return path -- so every pattern below is unchanged.
+ * pin to ground, so it is driven differentially -- NRF_PWM1 puts both legs in
+ * antiphase (6.6 Vpp across the piezo instead of 3.3 Vpp), audibly louder on
+ * the bench. tone() is not used.
+ *
+ * Frequencies are the T3 patterns shifted down 300 Hz so the state-4 tone and
+ * the button beep sit on the measured J4 piezo resonance, 2900 Hz (2026-12-13
+ * sweep, differential drive; a weaker second peak sits near 4000 Hz).
  */
 
 #include "buzzer.h"
@@ -14,16 +19,16 @@
 BuzzerController buzzer;
 
 const uint16_t BuzzerController::stateBaseFrequency[7] = {
-  2000,  // State 0
-  2400,  // State 1
-  2700,  // State 2
-  3000,  // State 3
-  3200,  // State 4 (resonant)
-  3400,  // State 5
-  3600   // State 6
+  1700,  // State 0
+  2100,  // State 1
+  2400,  // State 2
+  2700,  // State 3
+  2900,  // State 4 (resonant)
+  3100,  // State 5
+  3300   // State 6
 };
 
-const uint16_t BUTTON_BEEP_FREQ     = 3200;
+const uint16_t BUTTON_BEEP_FREQ     = 2900;
 const uint16_t BUTTON_BEEP_DURATION = 20;
 const uint16_t SWEEP_DURATION       = 150;
 const uint16_t TONE_END_DELAY       = 50;
@@ -54,23 +59,64 @@ static void setHighDrive(uint8_t arduinoPin) {
   port->PIN_CNF[bit] |=  (3UL << 8);   // H0H1
 }
 
+// ─── Differential PWM ─────────────────────────────────────────────────────────
+// Channel 0 -> BUZZER_PIN, channel 1 -> BUZZER_GND_PIN with the polarity bit
+// (0x8000) set, both at 50% duty: the two legs are always opposite. 8 MHz PWM
+// clock keeps the 15-bit COUNTERTOP valid down to 245 Hz (sleep sweep ends at
+// 300 Hz). tone() owns NRF_PWM2; this takes NRF_PWM1.
+static NRF_PWM_Type* const BUZZ_PWM   = NRF_PWM1;
+static const uint32_t      BUZZ_TOKEN = 0x425A5A52;  // "BZZR"
+static const uint32_t      PWM_CLK_HZ = 8000000UL;
+static uint16_t pwmSeq[4];        // EasyDMA source, must stay in RAM
+static bool     pwmRunning = false;
+
 void BuzzerController::begin() {
   pinMode(BUZZER_PIN, OUTPUT);
-  // Piezo return leg: parked LOW for the life of the program, so tone() on
-  // BUZZER_PIN swings the piezo against a hard ground.
   pinMode(BUZZER_GND_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
   digitalWrite(BUZZER_GND_PIN, LOW);
   setHighDrive(BUZZER_PIN);
   setHighDrive(BUZZER_GND_PIN);
-  noTone(BUZZER_PIN);
+
+  HwPWM1.takeOwnership(BUZZ_TOKEN);
+  BUZZ_PWM->MODE        = PWM_MODE_UPDOWN_Up;
+  BUZZ_PWM->PRESCALER   = PWM_PRESCALER_PRESCALER_DIV_2;
+  BUZZ_PWM->LOOP        = 0;
+  BUZZ_PWM->DECODER     = (PWM_DECODER_LOAD_Individual     << PWM_DECODER_LOAD_Pos) |
+                          (PWM_DECODER_MODE_RefreshCount   << PWM_DECODER_MODE_Pos);
+  BUZZ_PWM->SEQ[0].PTR      = (uint32_t)pwmSeq;
+  BUZZ_PWM->SEQ[0].CNT      = 4;
+  BUZZ_PWM->SEQ[0].REFRESH  = 0;
+  BUZZ_PWM->SEQ[0].ENDDELAY = 0;
 }
 
 void BuzzerController::startTone(uint16_t frequency) {
-  tone(BUZZER_PIN, frequency);
+  if (frequency < 250) frequency = 250;
+  uint16_t top = (uint16_t)(PWM_CLK_HZ / frequency);
+  pwmSeq[0] = top / 2;
+  pwmSeq[1] = (top / 2) | 0x8000;
+  pwmSeq[2] = pwmSeq[3] = 0;
+
+  if (!pwmRunning) {
+    BUZZ_PWM->PSEL.OUT[0] = g_ADigitalPinMap[BUZZER_PIN];
+    BUZZ_PWM->PSEL.OUT[1] = g_ADigitalPinMap[BUZZER_GND_PIN];
+    BUZZ_PWM->ENABLE      = 1;
+    pwmRunning = true;
+  }
+  BUZZ_PWM->COUNTERTOP        = top;
+  BUZZ_PWM->TASKS_SEQSTART[0] = 1;   // plays once, then holds the last value
 }
 
 void BuzzerController::stopTone() {
-  noTone(BUZZER_PIN);
+  if (!pwmRunning) return;
+  BUZZ_PWM->EVENTS_STOPPED = 0;
+  BUZZ_PWM->TASKS_STOP     = 1;
+  for (uint16_t i = 0; i < 1000 && !BUZZ_PWM->EVENTS_STOPPED; i++) { }
+  BUZZ_PWM->ENABLE      = 0;
+  BUZZ_PWM->PSEL.OUT[0] = 0xFFFFFFFF;
+  BUZZ_PWM->PSEL.OUT[1] = 0xFFFFFFFF;
+  pwmRunning = false;
+  // Pins fall back to their GPIO output latch, LOW from begin(): no DC across the piezo.
 }
 
 void BuzzerController::playButtonPress() {
@@ -102,30 +148,30 @@ void BuzzerController::playJumpToOne() {
   buzzerState   = BUZZER_PATTERN_TO_1;
   patternStep   = 0;
   patternStepTime = millis();
-  startTone(3000);
+  startTone(2700);
 }
 
 void BuzzerController::playJumpToZero() {
   buzzerState   = BUZZER_PATTERN_TO_0;
   patternStep   = 0;
   patternStepTime = millis();
-  startTone(3500);
+  startTone(3200);
 }
 
 void BuzzerController::playSleep() {
-  // Obnoxious alarm: rapid 2800/800 Hz warble x8, then descending sweep
+  // Obnoxious alarm: rapid 2500/500 Hz warble x8, then descending sweep
   buzzerState     = BUZZER_SLEEP;
   patternStep     = 0;
   patternStepTime = millis();
-  startTone(2800);
+  startTone(2500);
 }
 
 void BuzzerController::playWake() {
-  // Rising chime: 1200 → 2000 → 3500 Hz
+  // Rising chime: 900 → 1700 → 3200 Hz
   buzzerState     = BUZZER_WAKE;
   patternStep     = 0;
   patternStepTime = millis();
-  startTone(1200);
+  startTone(900);
 }
 
 void BuzzerController::setStateIndicator(uint8_t state) {
@@ -175,11 +221,11 @@ void BuzzerController::update() {
         sweepLastStepTime = now;
         sweepCurrentFreq += sweepStep;
         if (sweepCurrentFreq >= sweepEndFreq) {
-          tone(BUZZER_PIN, sweepEndFreq);
+          startTone(sweepEndFreq);
           buzzerState   = BUZZER_ENDING;
           buzzerEndTime = now + TONE_END_DELAY;
         } else {
-          tone(BUZZER_PIN, sweepCurrentFreq);
+          startTone(sweepCurrentFreq);
         }
       }
       break;
@@ -189,20 +235,20 @@ void BuzzerController::update() {
         sweepLastStepTime = now;
         sweepCurrentFreq += sweepStep; // sweepStep is negative
         if (sweepCurrentFreq <= sweepEndFreq) {
-          tone(BUZZER_PIN, sweepEndFreq);
+          startTone(sweepEndFreq);
           buzzerState   = BUZZER_ENDING;
           buzzerEndTime = now + TONE_END_DELAY;
         } else {
-          tone(BUZZER_PIN, sweepCurrentFreq);
+          startTone(sweepCurrentFreq);
         }
       }
       break;
 
     case BUZZER_PATTERN_TO_1:
       switch (patternStep) {
-        case 0: if (now >= patternStepTime + 50) { startTone(1200); patternStep++; patternStepTime = now; } break;
-        case 1: if (now >= patternStepTime + 50) { startTone(3000); patternStep++; patternStepTime = now; } break;
-        case 2: if (now >= patternStepTime + 50) { startTone(1200); patternStep++; patternStepTime = now; } break;
+        case 0: if (now >= patternStepTime + 50) { startTone(900); patternStep++; patternStepTime = now; } break;
+        case 1: if (now >= patternStepTime + 50) { startTone(2700); patternStep++; patternStepTime = now; } break;
+        case 2: if (now >= patternStepTime + 50) { startTone(900); patternStep++; patternStepTime = now; } break;
         case 3: if (now >= patternStepTime + 80) { buzzerState = BUZZER_ENDING; buzzerEndTime = now + TONE_END_DELAY; } break;
       }
       break;
@@ -212,7 +258,7 @@ void BuzzerController::update() {
         patternStepTime = now;
         if (patternStep < 30) {
           float t = patternStep / 30.0f;
-          uint16_t freq = 3500 - (uint16_t)(2700 * t * t);
+          uint16_t freq = 3200 - (uint16_t)(2700 * t * t);
           startTone(freq);
           patternStep++;
         } else {
@@ -223,26 +269,26 @@ void BuzzerController::update() {
       break;
 
     case BUZZER_SLEEP:
-      // 8 warble steps (2800/800 Hz, 60 ms each) then descending sweep to 300 Hz
+      // 8 warble steps (2500/500 Hz, 60 ms each) then descending sweep to 300 Hz
       switch (patternStep) {
-        case 0: if (now >= patternStepTime + 60) { startTone(800);  patternStep++; patternStepTime = now; } break;
-        case 1: if (now >= patternStepTime + 60) { startTone(2800); patternStep++; patternStepTime = now; } break;
-        case 2: if (now >= patternStepTime + 60) { startTone(800);  patternStep++; patternStepTime = now; } break;
-        case 3: if (now >= patternStepTime + 60) { startTone(2800); patternStep++; patternStepTime = now; } break;
-        case 4: if (now >= patternStepTime + 60) { startTone(800);  patternStep++; patternStepTime = now; } break;
-        case 5: if (now >= patternStepTime + 60) { startTone(2800); patternStep++; patternStepTime = now; } break;
-        case 6: if (now >= patternStepTime + 60) { startTone(800);  patternStep++; patternStepTime = now; } break;
-        case 7: if (now >= patternStepTime + 60) { playDownwardSweep(2800, 300, 500); } break;
+        case 0: if (now >= patternStepTime + 60) { startTone(500);  patternStep++; patternStepTime = now; } break;
+        case 1: if (now >= patternStepTime + 60) { startTone(2500); patternStep++; patternStepTime = now; } break;
+        case 2: if (now >= patternStepTime + 60) { startTone(500);  patternStep++; patternStepTime = now; } break;
+        case 3: if (now >= patternStepTime + 60) { startTone(2500); patternStep++; patternStepTime = now; } break;
+        case 4: if (now >= patternStepTime + 60) { startTone(500);  patternStep++; patternStepTime = now; } break;
+        case 5: if (now >= patternStepTime + 60) { startTone(2500); patternStep++; patternStepTime = now; } break;
+        case 6: if (now >= patternStepTime + 60) { startTone(500);  patternStep++; patternStepTime = now; } break;
+        case 7: if (now >= patternStepTime + 60) { playDownwardSweep(2500, 300, 500); } break;
       }
       break;
 
     case BUZZER_WAKE:
-      // Rising chime: 1200 → gap → 2000 → gap → 3500 Hz
+      // Rising chime: 900 → gap → 1700 → gap → 3200 Hz
       switch (patternStep) {
         case 0: if (now >= patternStepTime + 70)  { stopTone();      patternStep++; patternStepTime = now; } break;
-        case 1: if (now >= patternStepTime + 25)  { startTone(2000); patternStep++; patternStepTime = now; } break;
+        case 1: if (now >= patternStepTime + 25)  { startTone(1700); patternStep++; patternStepTime = now; } break;
         case 2: if (now >= patternStepTime + 70)  { stopTone();      patternStep++; patternStepTime = now; } break;
-        case 3: if (now >= patternStepTime + 25)  { startTone(3500); patternStep++; patternStepTime = now; } break;
+        case 3: if (now >= patternStepTime + 25)  { startTone(3200); patternStep++; patternStepTime = now; } break;
         case 4: if (now >= patternStepTime + 130) { buzzerState = BUZZER_ENDING; buzzerEndTime = now + TONE_END_DELAY; } break;
       }
       break;

@@ -80,10 +80,12 @@
 
 // ═══════════════════════════════════════════════════════
 // Buzzer — J4 piezo, one leg per pin through a 100R series resistor
-//   pad D18 (P1.05) -> R4 -> PIEZO_A   driven by tone()
-//   pad D19 (P1.07) -> R5 -> PIEZO_B   held LOW as the return path
-// Single-ended drive, same as the Wio build's single buzzer pin. High drive
-// mode matters here -- at default drive strength the piezo is barely audible.
+//   pad D18 (P1.05) -> R4 -> PIEZO_A   PWM1 channel 0
+//   pad D19 (P1.07) -> R5 -> PIEZO_B   PWM1 channel 1, inverted
+// Differential drive in the firmware (see buzzer.cpp); the selftest still uses
+// tone() on BUZZER_PIN with BUZZER_GND_PIN held LOW. High drive mode matters
+// here -- at default drive strength the piezo is barely audible.
+// Measured resonance: 2900 Hz.
 // ═══════════════════════════════════════════════════════
-#define BUZZER_PIN      PAD_D18   // tone() output
-#define BUZZER_GND_PIN  PAD_D19   // piezo return, parked LOW
+#define BUZZER_PIN      PAD_D18   // piezo leg A
+#define BUZZER_GND_PIN  PAD_D19   // piezo leg B (LOW when silent / in selftest)

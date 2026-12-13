@@ -69,7 +69,7 @@ void enterDeepSleep() {
     buzzer.update();
     delay(1);
   }
-  noTone(BUZZER_PIN);
+  buzzer.stopTone();   // release the PWM, both piezo legs LOW through System OFF
 
   // Put LoRa to sleep (prevents ~4 mA draw in System OFF)
   if (loraReady) lora.sleep();
