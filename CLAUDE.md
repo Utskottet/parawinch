@@ -94,12 +94,111 @@ Must use `setFixedLen(20)`. 26-byte packets exceed default ATT MTU and cause dat
 parawinch/
 ├── winch/src/         M5Stack ESP32 winch controller
 ├── remote/src/        XIAO nRF52840 remote (BLE + LoRa)
+├── ikoka-remote/src/  Fork Ikoka Nano remote (XIAO Plus + E22-900M30S)
 ├── sim/src/           XIAO winch simulator
 ├── archive/           Old ItsyBitsy firmware
 ├── docs/              Specs, lisp, calibration, flight logs
 ├── index.html         Phone web app (GitHub Pages)
 └── CLAUDE.md          This file
 ```
+
+## Session Handoff (2026-12-13)
+
+### Ikoka Nano — second board bring-up, buzzer retune, antenna + range tests
+
+**Firmware source of truth = branch `ikoka-remote-port`** (pushed). The 2026-09-04
+local copy below was older and had wrong pins; it is kept untracked as
+`ikoka-remote.old-0904/` (plus `ikoka-remote.zip`, same content) — delete when sure.
+Branch not merged to `main` yet.
+
+**Corrections to the 2026-09-04 section below:**
+- **RXEN is D7, not D5** — confirmed in the KiCad PCB (`U1` pad 8 → `SX126X_RXEN`).
+  D5 "worked" only because DIO2 also switches the E22.
+- **Piezo resonance is 2900 Hz, not ~4000 Hz** (weaker second peak ~4000).
+- The 09-04 buzzer was *not* differential (tone() on one leg, other LOW).
+
+**Changed this session (branch, firmware):**
+- `buzzer.cpp`: true differential drive on `NRF_PWM1` (leg B polarity-inverted,
+  6.6 Vpp) — clearly louder in A/B. All tones shifted −300 Hz; state 4 + button
+  beep on 2900 Hz. `tone()` no longer used by the firmware (selftest still uses it).
+- `main.cpp` sleep path calls `buzzer.stopTone()` (was `noTone()`).
+
+**Second board verified** (see `ikoka-remote/README.md`): boost 5.2 V before
+fitting E22, E22 `begin()` first try, SPI/TCXO clean, buttons, buzzer, LoRa ACKs.
+Boost is fed from VBUS via D1 on USB, VBAT via Q1 on battery.
+
+**Antenna + range tests → `docs/range-tests/2026-12-13/README.md`.** Summary:
+- **Use the Seeed A-03 PCB antenna** (fits the enclosure). 2J flex antenna was
+  16–26 dB worse and unstable (connector/cable fault or MHF4 vs U.FL).
+- Seeed in enclosure, handheld: ≈ −3 dB RSSI vs old Wio/½-wave remote; 66 m walk
+  agreed (0 to −5 dB). New remote's RSSI is inflated by the E22 LNA (gain unknown).
+- User decided to proceed with the new remote design.
+
+**Test tooling learned:**
+- PC can log **both remotes at once over BLE** (`tools/rangelog.py`, bleak) —
+  no firmware change. Old = `D0:C7:A4:2F:0F:6F`, new = `E1:3E:5D:43:6C:51`.
+- Remotes only transmit on button press / app config → safe to run two at once.
+- State 0 sleeps after 30 min idle → keep remotes in state ≥ 1 during tests.
+- LilyGo ESP32-S3 sim (COM10, code not in repo): needs **DTR asserted** to emit
+  serial, RTS low to avoid reset. Prints per-command RSSI/SNR. Its ~1 Hz telemetry
+  blocks reception ~20 % of the time → ~45 % ping loss in selftest `T` is the sim.
+- `pio` is not on PATH: use `~/.platformio/penv/Scripts/pio.exe`.
+- XIAO COM port number changes after each flash (COM6 → COM8 …) — re-detect.
+
+**Open TODO (Ikoka):**
+1. Uplink A/B: 60 m walk with the **old** remote while the sim logs (old run lost
+   to a logger bug) — unbiased comparison + confirms the 1 W over the air.
+2. Measure LNA gain (noise-floor difference) to correct downlink RSSI.
+3. Test new remote on battery (≈1 A per TX through Q1/boost), not just USB.
+4. First flying day with both remotes; merge `ikoka-remote-port` → `main` after.
+5. Do **not** reflash the old `remote/` unit for tests — it is the proven remote.
+
+---
+
+## Session Handoff (2026-09-04 evening)
+
+> ⚠ Partly superseded by 2026-12-13 above: RXEN is **D7**, resonance is **2900 Hz**.
+
+### Fork Ikoka Nano port — COMPLETE and verified
+
+New firmware lives in `parawinch/ikoka-remote/` (separate from `remote/`).
+Board: XIAO nRF52840 **Plus** + E22-900M30S (SX1262/SX1268 compatible).
+
+**Confirmed working:**
+- BLE — phone app connects, battery reads 4.08V / 90% / charging
+- Buttons — D11 (UP) and D12 (DN) both respond; manual polling used (Button2 silently failed on Plus BSP pin 30)
+- Buzzer — differential drive P1.05/P1.07 via 100Ω, resonance ~4000 Hz, all patterns ported
+- LoRa — `[CMD] ACK confirmed:1` from winch verified end-to-end
+
+**Correct Ikoka Nano LoRa pin mapping (confirmed from schematic):**
+```
+NSS=D0, DIO1=D1, BUSY=D2, RST=D3 (+ boost EN), RXEN=D7   ← was D5, wrong
+SPI: SCK=D8, MISO=D9, MOSI=D10
+```
+Note: Plus BSP may default to SPI1 (D17/D18/D19). Must call `SPI.setPins(D9, D8, D10)` before `SPI.begin()` to force SPI0.
+
+**RF switch — E22 needs both:**
+```cpp
+lora.setDio2AsRfSwitch(true);
+lora.setRfSwitchPins(LORA_RXEN_PIN, RADIOLIB_NC);
+```
+
+**BSP quirks (Plus variant):**
+- D17/D19 labels are swapped vs physical pads — use raw BSP indices for buzzer/buttons
+- BUZZER_A = BSP 37 = P1.05, BUZZER_B = BSP 36 = P1.07
+- BTN_UP = BSP 30 = D11, BTN_DN = BSP 31 = D12
+
+**Build & flash Ikoka Nano:**
+```
+cd ikoka-remote && pio run --target upload   (auto-detects COM port)
+```
+Monitor: `pio device monitor` (DTR/RTS disabled in platformio.ini — safe to open without reset)
+
+**Open TODO for Ikoka Nano:**
+- Field test alongside original remote to compare RSSI/range (E22 PA is higher power than Wio SX1262)
+- Verify 30-minute sleep timeout wakes correctly on either button
+
+---
 
 ## Session Handoff (2026-08-10 evening)
 

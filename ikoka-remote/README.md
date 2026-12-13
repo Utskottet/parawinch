@@ -35,8 +35,8 @@ pio device monitor -b 115200
 | D12 | 31 | P0.19 | `BUTTON_2` | J1-2 — **DOWN** |
 | D13 | 32 | P1.01 | `BUTTON_3` | J1-3 — spare |
 | D17 | **38** | P1.03 | `BUTTON_4` | J1-4 — spare |
-| D18 | 37 | P1.05 | `PIEZO_A` via R4 100R | J4-1 — tone output |
-| D19 | **36** | P1.07 | `PIEZO_B` via R5 100R | J4-2 — piezo return, parked LOW |
+| D18 | 37 | P1.05 | `PIEZO_A` via R4 100R | J4-1 — PWM1 ch0 |
+| D19 | **36** | P1.07 | `PIEZO_B` via R5 100R | J4-2 — PWM1 ch1, inverted (LOW when silent) |
 
 The **BSP index** column is what the code must use, and for D17/D19 it is *not*
 what Seeed's `D17`/`D19` macros give you — see the warning below.
@@ -63,8 +63,8 @@ drives its own transmit enable and there is no MCU pin for it.
 
 ## Differences from `../remote`
 
-Everything else in `main.cpp`, `buzzer.cpp`, `ble_interface.*` and
-`lorastruct.h` is byte-identical to the Wio build.
+Apart from the items below, `main.cpp`, `buzzer.cpp`, `ble_interface.*` and
+`lorastruct.h` match the Wio build.
 
 1. **`utilities.h` — rewritten.** All pin assignments move (table above).
 2. **`platformio.ini` — `seeed-xiao-afruitnrf52-nrf52840-plus`** and a second
@@ -81,11 +81,16 @@ Everything else in `main.cpp`, `buzzer.cpp`, `ble_interface.*` and
 5. **Deep sleep drops the rail.** `enterDeepSleep()` pulls RST low after
    `lora.sleep()`, which cuts the boost and takes the module to zero draw
    instead of its own sleep current. nRF52 System OFF retains GPIO state.
-6. **Piezo drive.** J4 gives the piezo a pin per leg instead of one pin to
-   ground, so `buzzer.begin()` parks `BUZZER_GND_PIN` low as the return path.
-   High-drive mode is now resolved through `g_ADigitalPinMap` rather than a
-   hard-coded `NRF_P1->PIN_CNF[12]`, so it follows whatever `BUZZER_PIN` is.
-   All frequencies and patterns are unchanged.
+6. **Piezo drive — differential, retuned to 2900 Hz.** J4 gives the piezo a
+   pin per leg, so `buzzer.cpp` drives both legs in antiphase from `NRF_PWM1`
+   (channel 1 polarity-inverted): 6.6 Vpp across the piezo instead of 3.3 Vpp
+   from `tone()` against a parked leg — clearly louder in an A/B test.
+   `tone()` is no longer used by the firmware (it owns `NRF_PWM2`; the selftest
+   still uses it). A differential sweep (2026-12-13) put the J4 piezo
+   resonance at **2900 Hz**, with a weaker second peak near 4000 Hz, so every
+   T3 pattern is shifted down 300 Hz: state tones 1700–3300 Hz with state 4 and
+   the button beep on 2900 Hz. Pattern shapes and timing are unchanged.
+   High-drive mode is resolved through `g_ADigitalPinMap`.
 7. **Battery comments corrected.** Same code, same BSP pin numbers; the port
    assignments in the old comment (P0.22 / P0.23) were wrong on both boards —
    pin 22 is P0.13 `HICHG` and pin 23 is P0.17 `~CHG`. `PIN_VBAT` is used
@@ -128,6 +133,28 @@ Observed during the TX bursts: the battery ADC reading fell from 4.01 V to
 3.72 V across six 1 W transmits with no cell fitted. The transmits still
 completed, but fit a real LiPo before field use — peak draw is ~800 mA out of
 VBUS and USB ports are not obliged to supply that.
+
+## Verified on hardware (2026-12-13, second board on COM8)
+
+Fresh build, brought up in stages before the E22 was fitted.
+
+| Item | Result |
+|---|---|
+| Boost rail with no E22 fitted, D3 held HIGH | **5.2 V** on `VCC_E22` |
+| E22 bring-up (`r`) | `begin()` OK on attempt 1/5, sync word + SPI scribble OK, `device errors 0x0000` |
+| Boost supply path | `BOOST_IN` comes from VBUS via D1 on USB, from VBAT via Q1 on battery — no battery needed for bench tests |
+| Buttons | J1-1/J1-2 clean single press/release each |
+| Piezo | differential drive, resonance **2900 Hz** (see item 6) |
+| **RF link to the sim** | **verified**: pings ACKed through a wall at 15 m, RSSI −30 dBm / SNR 11 dB; real firmware `[CMD] ACK confirmed` |
+| RF switch test (`x`) | inconclusive — link too strong indoors to show RXEN-low loss; D7 is confirmed from the KiCad netlist |
+
+The `T` ping test shows ~45 % loss against the sim regardless of distance or
+power: the sim transmits telemetry every second (~200 ms airtime at SF9) and
+cannot hear pings while it does. That is the sim's duty cycle, not the board.
+
+Antenna choice and range comparison against the Wio remote:
+[`../docs/range-tests/2026-12-13/README.md`](../docs/range-tests/2026-12-13/README.md)
+— **use the Seeed A-03 PCB antenna**.
 
 ## Self-test commands
 

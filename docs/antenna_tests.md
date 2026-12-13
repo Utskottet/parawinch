@@ -122,6 +122,18 @@ Panel antenna not required. Remote is the limiting side; winch RX has plenty of 
 
 ---
 
+## Phase 4 — Ikoka Nano remote (E22-900M30S, ~1 W, PCB antenna), 2026-12-13
+
+Full write-up and raw logs: [`range-tests/2026-12-13/`](range-tests/2026-12-13/README.md).
+
+- **Seeed A-03 PCB antenna chosen.** In enclosure, handheld: ≈ −3 dB RSSI vs the
+  Wio remote with ½-wave; 66 m walk 0 to −5 dB. New remote's RSSI is inflated
+  by the E22's LNA, so its true receive deficit is somewhat larger (gain unknown).
+- 2J 868 flex antenna: −13 to −23 dB, unstable — connector/cable fault.
+- Uplink A/B (1 W check) still open.
+
+---
+
 ## Open items
 - 20 m and 60 m reference tests pending (no BLDC)
 - BLDC 8 kW EMI impact unknown — critical test before field deployment
