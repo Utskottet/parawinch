@@ -95,7 +95,9 @@ Apart from the items below, `main.cpp`, `buzzer.cpp`, `ble_interface.*` and
    High-drive mode is resolved through `g_ADigitalPinMap`.
 8. **Sleep / wake gestures (2026-12-15, `ikoka-0.2`).** Verified on hardware.
    - **Sleep:** at state 0 only, hold DOWN 10 s → constant harsh alarm for
-     2 s → double-click UP during it → sleep alarm → System OFF. No
+     2 s → double-click UP during it → sleep alarm → System OFF (the XIAO's
+     RGB LED pins are floated first: System OFF keeps pin states, and the
+     blue BLE-connection LED used to stay lit through sleep). No
      double-click → stays on at 0. Away from state 0 a DOWN hold is a
      normal DOWN press, exactly as before.
    - UP is dead during the alarm and until it has been released 1.5 s after

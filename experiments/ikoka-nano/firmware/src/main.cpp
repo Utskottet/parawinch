@@ -168,6 +168,15 @@ void enterDeepSleep() {
   bleInterface.disconnectAndStopAdvertising();
   delay(100);
 
+  // The XIAO's RGB LED: Bluefruit drives blue as its connection light, and
+  // System OFF keeps every pin as it was -- a lit LED stayed lit (~1 mA) for
+  // the whole sleep. Take the LED away from Bluefruit, then float all three
+  // pins (input = undriven = off, whatever the LED polarity).
+  Bluefruit.autoConnLed(false);
+  pinMode(LED_RED,   INPUT);
+  pinMode(LED_GREEN, INPUT);
+  pinMode(LED_BLUE,  INPUT);
+
   // DOWN is the wake source and SENSE is level-triggered: arming it while DOWN
   // is still down would wake the remote straight back up.
   uint32_t t = millis();
