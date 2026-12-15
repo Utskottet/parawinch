@@ -106,6 +106,36 @@ parawinch/
 └── CLAUDE.md          This file
 ```
 
+## Session Handoff (2026-12-15)
+
+### Ikoka Nano — sleep/wake gestures, state tones, app v2.12 (branch `ikoka-remote-port`)
+
+**Firmware `ikoka-0.2`, verified on hardware** (details: `experiments/ikoka-nano/firmware/README.md` item 8):
+- Sleep: state 0 only, hold DOWN 10 s → constant alarm 2 s → double-click UP → off.
+  UP is dead during the alarm and 1.5 s after (a late click once raised the state to 1 — fixed).
+- Wake: hold DOWN 5 s → da-da-da-DAA. UP and USB plug do not wake it.
+- Auto sleep 30 min at state 0 (desired + ACK-confirmed); BLE connect/write reset the timer.
+- State tones 1–6 compressed to 2800–3400 Hz (states 1–3 were too quiet); jump-to-1 uses the state-1 tone.
+- BLE: sleep byte `0x80|s` / `0xFF` = asleep; ampSlot 6 = boot reason. Old remote sends neither.
+- **User rejected extra complexity**: no line-out sleep gate, no warning beeps, no
+  swallowed presses. Keep state handling exactly as the proven remote.
+
+**App v2.12** (`index.html`): 5 s stale-data indicator (forces reconnect at 15 s),
+"Remote asleep", seconds countdown, boot reason for 30 s per connection. Backwards
+compatible with the old remote — the old remote does **not** need reflashing for it.
+
+**Safety finding:** the winch has **no remote-absent watchdog** (only the VESC Lisp 3 s CAN
+watchdog). Planned in `docs/upgrade_plan.md` ("Remote-absent watchdog"), with the command-link
+notes from today's two-serial sim test (12/12 ACKed; ACK timeout 200 ms is tight).
+
+**Test tooling:** log remote + LilyGo sim together, each port picked by USB VID
+(remote `2886`, sim `303A`; DTR on, RTS low for the sim) → one PC clock across both.
+
+**Open:** phone test of app v2.12; confirm window 2 s vs 3 s (user hit it 1 of 3 tries);
+remote IDs / active-remote switching after the watchdog.
+
+---
+
 ## Session Handoff (2026-12-13)
 
 ### Ikoka Nano — second board bring-up, buzzer retune, antenna + range tests

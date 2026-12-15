@@ -87,10 +87,34 @@ Apart from the items below, `main.cpp`, `buzzer.cpp`, `ble_interface.*` and
    from `tone()` against a parked leg — clearly louder in an A/B test.
    `tone()` is no longer used by the firmware (it owns `NRF_PWM2`; the selftest
    still uses it). A differential sweep (2026-12-13) put the J4 piezo
-   resonance at **2900 Hz**, with a weaker second peak near 4000 Hz, so every
-   T3 pattern is shifted down 300 Hz: state tones 1700–3300 Hz with state 4 and
-   the button beep on 2900 Hz. Pattern shapes and timing are unchanged.
+   resonance at **2900 Hz**, with a weaker second peak near 4000 Hz, and the
+   piezo is clearly quieter away from it. State tones 1–6 are compressed into
+   **2800–3400 Hz** (120 Hz steps; 2026-12-15 — the earlier 2100–2700 Hz for
+   states 1–3 were too quiet). The "jump to 1" pattern uses the state-1 tone.
+   Button beep on 2900 Hz. Pattern shapes and timing are unchanged.
    High-drive mode is resolved through `g_ADigitalPinMap`.
+8. **Sleep / wake gestures (2026-12-15, `ikoka-0.2`).** Verified on hardware.
+   - **Sleep:** at state 0 only, hold DOWN 10 s → constant harsh alarm for
+     2 s → double-click UP during it → sleep alarm → System OFF. No
+     double-click → stays on at 0. Away from state 0 a DOWN hold is a
+     normal DOWN press, exactly as before.
+   - UP is dead during the alarm and until it has been released 1.5 s after
+     it: a late or slow confirm attempt can never raise the state (bug seen
+     and fixed in testing — Button2 reports a click 300 ms after release).
+   - **Wake:** hold DOWN 5 s → welcome rhythm (da-da-da-DAA) → normal. Let go
+     early → silently back to sleep, E22 boost never enabled. UP does nothing
+     while asleep; plugging in USB does not wake it (a VBUS wake goes straight
+     back to sleep). Buttons are ignored after boot until both are released,
+     so the wake hold is never read as a command. To flash a sleeping remote,
+     wake it first or press reset.
+   - **Auto sleep:** 30 min at state 0 (desired **and** ACK-confirmed) without a
+     button press or phone activity (BLE connect / write now count).
+   - **BLE:** sleepMins [16] is rounded up; `0x80|s` = seconds in the last
+     minute; `0xFF` = going to sleep (sent before a clean disconnect). ampSlot
+     6 carries the boot reason (1 power-on/brownout, 2 wake button, 3 reset
+     button, 4 watchdog, 5 software reset, 6 lockup, 7 USB wake). The old
+     remote never sends either, so the app tells them apart.
+
 7. **Battery comments corrected.** Same code, same BSP pin numbers; the port
    assignments in the old comment (P0.22 / P0.23) were wrong on both boards —
    pin 22 is P0.13 `HICHG` and pin 23 is P0.17 `~CHG`. `PIN_VBAT` is used

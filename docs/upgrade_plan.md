@@ -60,6 +60,45 @@ Next steps:
 - [ ] If phantom presses confirmed: hardware button replacement or software debounce increase
 - [ ] Once resolved, remove the temporary on-LCD diagnostic line (Y=195) from `winch/src/main.cpp`
 
+### Remote-absent watchdog + winch state in MetricsPacket -- SAFETY (found 2026-12-15)
+
+Rule: **if the remote is asleep, dead or out of range, the winch must end at state 0.**
+A remote that wakes or reboots always starts at 0 and never resumes a running state.
+
+Today this is NOT guaranteed (checked 2026-12-15):
+- The winch only changes `currentState` on a remote command (`main.cpp:85`) or on line
+  stop / level-wind stall (`main.cpp:303`). There is no timeout for a silent remote.
+- The VESC Lisp 3 s watchdog only guards the M5Stack→VESC CAN link; the M5Stack keeps
+  sending every 200 ms, so it never fires when the remote disappears.
+- `HeartbeatPacket 0x04` exists in `LoraStruct.h` but nothing sends or handles it.
+- MetricsPacket carries `lastCmdSeq`, not the winch's actual `currentState`, so the remote
+  cannot verify the winch is at 0 before it sleeps.
+
+Plan (winch + remote, after the Ikoka sleep work):
+- [ ] Add `winchState` to MetricsPacket (appended at the tail — the old remote reads
+      `len >= sizeof` into a 24-byte buffer, so a longer frame is backwards compatible)
+- [ ] Remote sends 0x04 heartbeat every 1–2 s while state > 0
+- [ ] Winch ramps to 0 if no heartbeat for N s. N must tolerate field packet loss
+      (15–30 % at ~350 m, 42–70 % at 500 m on 2026-05-03) → probably 6–10 s; size it
+      from the flight logs before choosing
+- [ ] Old remote sends no heartbeat → enforce only for remotes that have sent one, or
+      retire the old remote first
+- [ ] Remote sleep gate then also requires the winch-reported state == 0
+- [ ] Later: remote ID + safe active-remote handover (only at state 0)
+
+Command link notes (Ikoka + LilyGo sim, both on serial, 2026-12-15):
+- 12/12 commands confirmed, none failed. 3/12 lost the first attempt to a
+  collision with the sim's own 1 Hz METRICS; the retry covered it.
+- `ACK_TIMEOUT_MS` 200 is tight: the ACK arrived ~155 ms after the remote
+  finished transmitting (130 ms of it is ACK airtime at SF9). Not a problem at
+  bench range; revisit (≈400 ms) if commands fail at real range.
+- After a failed command the remote's `desiredState` stays ahead of
+  `confirmedState`, so the next press jumps more than one step (seen in logs:
+  `UP 1→2` sent as `0→2`). Same on the old remote. Revisit with the watchdog.
+- LilyGo sim e-paper: a periodic `[DISPLAY] full refresh` drops a state update
+  arriving during it — the sim's state is right (METRICS), only the screen is
+  stale until the next change. Sim code is not in the repo.
+
 ### Winch telemetry -- incomplete data pipeline — PRIORITY next code session
 - `vesc_mV` in MetricsPacket is hardcoded `3700` — placeholder, never real data
 - `can_temperature` reaches M5Stack correctly via CAN ID 9 but is never put into MetricsPacket
