@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Winch Remote v2.11</title>
+<title>Winch Remote v2.12</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap');
@@ -77,6 +77,8 @@ body {
 }
 .status-dot.connected { background: #4CAF50; }
 .status-dot.disconnected { background: #f44336; }
+.status-dot.stale { background: #FF9800; }
+.status-dot.asleep { background: #555; }
 
 /* Main content area */
 .content {
@@ -461,11 +463,12 @@ body {
 <body>
 <div class="main-content">
   <div class="header">
-    <h1>🪂 Winch Remote <span style="font-size:10px;color:#888;">v2.11</span></h1>
+    <h1>🪂 Winch Remote <span style="font-size:10px;color:#888;">v2.12</span></h1>
     <div class="controls">
       <span class="status-dot" id="winchDot"></span><span class="status" id="status">Winch</span>
       <span class="status-dot" id="xctDot"></span><span class="status" id="xctStatus">GPS</span>
       <span id="sleepTimer" style="display:none;font-size:10px;margin-left:2px;">sleep 30m</span>
+      <span id="bootReason" style="display:none;font-size:10px;margin-left:4px;"></span>
       <button onclick="connect()" id="connectBtn" style="display:none">Connect</button>
       <button onclick="toggleSetGPS()" id="setGpsBtn" class="setgps-btn" disabled>Set GPS</button>
       <button onclick="toggleLog()" id="logBtn" class="log-btn">Start Log</button>
@@ -630,7 +633,7 @@ body {
       <button class="calc-back" onclick="hideCalc()">← Back</button>
       <div class="calc-title-wrap">
         <div class="calc-title">Tow Calculator</div>
-        <div class="calc-subtitle">PARAWINCH / SIM · v2.11</div>
+        <div class="calc-subtitle">PARAWINCH / SIM · v2.12</div>
       </div>
     </div>
 
@@ -1115,7 +1118,8 @@ function downloadCSV() {
   const eff      = energyWh > 0 ? (maxAltGain / energyWh).toFixed(0) : 'N/A';
   const dateStr  = logStart.toISOString().slice(0,19).replace('T',' ');
   const summary  = [
-    '# App version: v2.11',
+    '# App version: v2.12',
+    '# Remote boot reason: ' + (cv.bootReason !== undefined ? (BOOT_REASONS[cv.bootReason] || cv.bootReason) : 'n/a'),
     '# Flight: ' + dateStr,
     '# Duration: ' + duration + 's',
     '# Max height gained: ' + maxAltGain + ' m',
@@ -1134,7 +1138,7 @@ function downloadCSV() {
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
   a.href     = url;
-  a.download = 'winch_v2.11_' + logStart.toISOString().slice(0,19).replace(/[T:]/g,'-') + '.csv';
+  a.download = 'winch_v2.12_' + logStart.toISOString().slice(0,19).replace(/[T:]/g,'-') + '.csv';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -1155,7 +1159,7 @@ function attachWinchDevice(d) {
 }
 
 async function openWinchGatt() {
-  updateStatus(false, 'Winch...');
+  updateStatus(false, reconnectMsg());
   server  = await device.gatt.connect();
   const service = await server.getPrimaryService(SERVICE_UUID);
   txChar  = await service.getCharacteristic(CHAR_TX);
@@ -1188,7 +1192,7 @@ async function connect() {
 // A manual disconnect() sets winchManualDisconnect first so this doesn't immediately
 // start fighting the user's own request to disconnect.
 function onWinchDisconnected() {
-  updateStatus(false, 'Winch...');
+  updateStatus(false, reconnectMsg());
   if (winchManualDisconnect) { winchManualDisconnect = false; return; }
   startWinchReconnectLoop();
 }
@@ -1310,6 +1314,8 @@ document.addEventListener('fullscreenchange', () => {
 function handleTelemetry(event) {
   const data = new Uint8Array(event.target.value.buffer);
   if (data.length < 20) return;
+  lastTelemetryAt = Date.now();
+  if (linkStale) { linkStale = false; updateStatus(true); }
 
   const state        = data[0];
   const lineDistance = (data[1] << 8) | data[2];
@@ -1339,6 +1345,9 @@ function handleTelemetry(event) {
   if (ampSlot < 6) {
     if (!cv.baseAmps) cv.baseAmps = [0,0,0,0,0,0];
     cv.baseAmps[ampSlot] = data[19];
+  } else if (ampSlot === 6) {
+    // Ikoka remote only: slot 6 carries why the remote last started
+    if (cv.bootReason !== data[19]) { cv.bootReason = data[19]; showBootReason(); }
   }
   cv.temp         = temp > 0 ? temp : 0;
   cv.rssi         = rssi;
@@ -1395,12 +1404,41 @@ function handleTelemetry(event) {
   document.getElementById('remoteBattery').textContent = remoteBat;
   document.getElementById('chargingIcon').style.display = charging ? 'inline' : 'none';
 
-  // Sleep countdown
+  // Sleep countdown. Ikoka remote: minutes rounded up, 0x80|s = seconds in the
+  // last minute, 0xFF = going to sleep now. The old remote only sends plain
+  // minutes (rounded down), which this reads unchanged.
   const stEl = document.getElementById('sleepTimer');
   stEl.style.display = 'inline';
-  stEl.textContent   = 'sleep ' + sleepMins + 'm';
-  stEl.style.color   = sleepMins <= 2  ? '#f44336'
+  if (sleepMins === 0xFF) {
+    remoteAsleep = true;
+    stEl.textContent = 'asleep';
+    stEl.style.color = '#f44336';
+  } else if (sleepMins & 0x80) {
+    stEl.textContent = 'sleep ' + (sleepMins & 0x7F) + 's';
+    stEl.style.color = '#f44336';
+  } else {
+    stEl.textContent = 'sleep ' + sleepMins + 'm';
+    stEl.style.color = sleepMins <= 2  ? '#f44336'
                      : sleepMins <= 10 ? '#FF9800' : '#666';
+  }
+}
+
+// ── Remote boot reason (Ikoka remote, ampSlot 6) ─────────────────────────
+// Shown for 30 s after it first arrives on a connection. Anything other than a
+// button wake / power-on means the remote restarted on its own.
+const BOOT_REASONS = {
+  1: 'power-on/brownout', 2: 'wake button', 3: 'reset button',
+  4: 'WATCHDOG reset', 5: 'software reset', 6: 'CRASH (lockup)', 7: 'USB wake'
+};
+let bootReasonTimer = null;
+function showBootReason() {
+  const el = document.getElementById('bootReason');
+  const r  = cv.bootReason;
+  el.textContent   = 'boot: ' + (BOOT_REASONS[r] || ('code ' + r));
+  el.style.color   = (r === 4 || r === 6) ? '#f44336' : (r === 1 || r === 5) ? '#FF9800' : '#666';
+  el.style.display = 'inline';
+  if (bootReasonTimer) clearTimeout(bootReasonTimer);
+  bootReasonTimer = setTimeout(() => { el.style.display = 'none'; }, 30000);
 }
 
 // ── Wake Lock ─────────────────────────────────────────────────────────────
@@ -1429,15 +1467,45 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ── Status helpers ────────────────────────────────────────────────────────
-let winchConnected = false;
+let winchConnected  = false;
+let lastTelemetryAt = 0;
+let linkStale       = false;   // GATT says connected but no data arriving
+let remoteAsleep    = false;   // remote sent the 0xFF sleep flag
+
+// Both remotes send telemetry at least every 2 s (heartbeat), so 5 s of silence
+// means the link is dead even if GATT still reports connected (Android can keep
+// a zombie connection). After 15 s, drop it so the reconnect loop takes over.
+const LINK_STALE_MS     = 5000;
+const LINK_RECONNECT_MS = 15000;
+
+function reconnectMsg() {
+  return remoteAsleep ? 'Remote asleep' : 'Winch...';
+}
 
 function updateStatus(connected, msg) {
+  if (connected && !winchConnected) cv.bootReason = undefined;   // re-show per connection
   winchConnected = connected;
+  if (connected) { lastTelemetryAt = Date.now(); linkStale = false; remoteAsleep = false; }
   connected ? requestWakeLock() : releaseWakeLock();
   document.getElementById('status').textContent = msg || 'Winch';
-  document.getElementById('winchDot').className = 'status-dot ' + (connected ? 'connected' : 'disconnected');
+  document.getElementById('winchDot').className = 'status-dot ' +
+    (connected ? 'connected' : remoteAsleep ? 'asleep' : 'disconnected');
+  if (!connected) document.getElementById('bootReason').style.display = 'none';
   updateConnectButton();
 }
+
+setInterval(() => {
+  if (!winchConnected) return;
+  const age = Date.now() - lastTelemetryAt;
+  if (age > LINK_STALE_MS && !linkStale) {
+    linkStale = true;
+    document.getElementById('status').textContent = 'No data';
+    document.getElementById('winchDot').className = 'status-dot stale';
+  }
+  if (age > LINK_RECONNECT_MS && device && device.gatt.connected) {
+    device.gatt.disconnect();   // fires gattserverdisconnected -> reconnect loop
+  }
+}, 1000);
 
 function updateConnectButton() {
   // The Connect button now concerns the Winch BLE link only — phone GPS has no
