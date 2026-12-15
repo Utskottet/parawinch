@@ -1,0 +1,267 @@
+12:37:21 --- opened COM8
+12:37:27 [BAT] 3.73V  60%  charging:0
+12:37:29 [BTN] UP #4  0→1
+12:37:29 [CMD] 0→1 seq:4
+12:37:29 [CMD] attempt 1/3
+12:37:29 [CMD] ACK  confirmed:1
+12:37:31 [BTN] DN_SINGLE #5  1→0
+12:37:31 [CMD] 1→0 seq:5
+12:37:31 [CMD] attempt 1/3
+12:37:31 [CMD] ACK  confirmed:0
+12:37:34 [BTN] DN_SINGLE #6  at ZERO
+12:37:34 [CMD] 0→0 seq:6
+12:37:34 [CMD] attempt 1/3
+12:37:34 [CMD] ACK  confirmed:0
+12:37:35 [BTN] DN_EMERGENCY #7  desired:0→0
+12:37:35 [CMD] 0→0 seq:7
+12:37:35 [CMD] attempt 1/3
+12:37:35 [CMD] ACK  confirmed:0
+12:37:37 [BAT] 3.72V  59%  charging:0
+12:37:47 [BAT] 4.12V  92%  charging:0
+12:37:53 [SLEEP] DOWN held 10 s — double-click UP during the alarm to sleep
+12:37:55 [SLEEP] confirm window expired — staying awake
+12:37:56 [BTN] UP single ignored — sleep confirm window
+12:37:57 [BAT] 4.12V  92%  charging:0
+12:37:57 [BTN] UP single ignored — sleep confirm window
+12:37:59 [BTN] UP single ignored — sleep confirm window
+12:38:00 [BTN] UP single ignored — sleep confirm window
+12:38:06 [BTN] DN_SINGLE #8  at ZERO
+12:38:06 [CMD] 0→0 seq:8
+12:38:06 [CMD] attempt 1/3
+12:38:06 [CMD] timeout attempt 1
+12:38:06 [CMD] attempt 2/3
+12:38:06 [CMD] ACK  confirmed:0
+12:38:07 [BAT] 4.11V  92%  charging:0
+12:38:08 [BTN] UP #9  0→1
+12:38:08 [CMD] 0→1 seq:9
+12:38:08 [CMD] attempt 1/3
+12:38:08 [CMD] ACK  confirmed:1
+12:38:15 [BTN] DN_EMERGENCY #10  desired:1→0
+12:38:15 [CMD] 1→0 seq:10
+12:38:15 [CMD] attempt 1/3
+12:38:15 [CMD] ACK  confirmed:0
+12:38:17 [BAT] 3.72V  59%  charging:0
+12:38:27 [BAT] 3.72V  59%  charging:0
+12:38:27 [SLEEP] DOWN held 10 s — double-click UP during the alarm to sleep
+12:38:29 [BTN] UP single ignored — sleep confirm window
+12:38:30 [SLEEP] confirm window expired — staying awake
+12:38:30 [BTN] UP single ignored — sleep confirm window
+12:38:31 [BTN] UP single ignored — sleep confirm window
+12:38:32 [BTN] UP single ignored — sleep confirm window
+12:38:34 [BTN] UP single ignored — sleep confirm window
+12:38:37 [BAT] 4.11V  92%  charging:0
+12:38:37 [BTN] UP #11  0→1
+12:38:37 [CMD] 0→1 seq:11
+12:38:37 [CMD] attempt 1/3
+12:38:37 [CMD] ACK  confirmed:1
+12:38:40 [BTN] DN_EMERGENCY #12  desired:1→0
+12:38:40 [CMD] 1→0 seq:12
+12:38:40 [CMD] attempt 1/3
+12:38:40 [CMD] ACK  confirmed:0
+12:38:47 [BAT] 4.09V  91%  charging:0
+12:38:52 [SLEEP] DOWN held 10 s — double-click UP during the alarm to sleep
+12:38:54 [SLEEP] confirmed by UP double-click
+12:38:54 [SLEEP] Entering System OFF — 1769 ms idle
+12:38:55 --- port closed (SerialException)
+12:39:02 --- opened COM8
+12:39:07 === Ikoka Nano Winch Remote (XIAO nRF52840 Plus + E22-900M30S) ikoka-0.2 ===
+12:39:07 [BOOT] reason 2 (RESETREAS 0x00010000)
+12:39:07 [BLE] Advertising as 'Winch'
+12:39:07 [LoRa] initialising...
+12:39:07 [LoRa] begin() took 36 ms, code 0
+12:39:07 [LoRa] ready  868.1 MHz  SF9  BW125  CR4/6  22dBm
+12:39:07 UP: increment state  |  DN single: decrement  |  DN double: emergency→0
+12:39:07 Sleep: at state 0 hold DN 10 s, then double-click UP during the alarm  |  Wake: hold DN 5 s
+12:39:07 [BTN] armed
+12:39:11 [BAT] 4.03V  86%  charging:0
+12:39:12 [BTN] UP #1  0→1
+12:39:12 [CMD] 0→1 seq:1
+12:39:12 [CMD] attempt 1/3
+12:39:12 [CMD] timeout attempt 1
+12:39:12 [CMD] attempt 2/3
+12:39:12 [CMD] ACK  confirmed:1
+12:39:15 [BTN] UP #2  1→2
+12:39:15 [CMD] 1→2 seq:2
+12:39:15 [CMD] attempt 1/3
+12:39:15 [CMD] ACK  confirmed:2
+12:39:18 [BTN] UP #3  2→3
+12:39:18 [CMD] 2→3 seq:3
+12:39:18 [CMD] attempt 1/3
+12:39:18 [CMD] ACK  confirmed:3
+12:39:20 [BTN] UP #4  3→4
+12:39:20 [CMD] 3→4 seq:4
+12:39:20 [CMD] attempt 1/3
+12:39:20 [CMD] ACK  confirmed:4
+12:39:21 [BAT] 4.11V  92%  charging:0
+12:39:24 [BTN] UP #5  4→5
+12:39:24 [CMD] 4→5 seq:5
+12:39:24 [CMD] attempt 1/3
+12:39:24 [CMD] ACK  confirmed:5
+12:39:25 [BTN] UP #6  5→6
+12:39:25 [CMD] 5→6 seq:6
+12:39:25 [CMD] attempt 1/3
+12:39:26 [CMD] timeout attempt 1
+12:39:26 [CMD] attempt 2/3
+12:39:26 [CMD] ACK  confirmed:6
+12:39:27 [BTN] DN_EMERGENCY #7  desired:6→0
+12:39:27 [CMD] 6→0 seq:7
+12:39:27 [CMD] attempt 1/3
+12:39:27 [CMD] ACK  confirmed:0
+12:39:31 [BAT] 3.74V  61%  charging:0
+12:39:41 [BAT] 3.74V  61%  charging:0
+12:39:51 [BAT] 4.11V  92%  charging:0
+12:40:01 [BAT] 4.12V  92%  charging:0
+12:40:11 [BAT] 3.74V  61%  charging:0
+12:40:21 [BAT] 3.74V  61%  charging:0
+12:40:31 [BAT] 4.11V  92%  charging:0
+12:40:41 [BAT] 4.11V  92%  charging:0
+12:40:51 [BAT] 3.71V  59%  charging:0
+12:41:01 [BAT] 3.72V  59%  charging:0
+12:41:11 [BAT] 4.11V  92%  charging:0
+12:41:21 [BAT] 4.12V  92%  charging:0
+12:41:31 [BAT] 3.74V  61%  charging:0
+12:41:41 [BAT] 4.11V  92%  charging:0
+12:41:51 [BAT] 4.09V  91%  charging:0
+12:42:01 [BAT] 4.15V  95%  charging:0
+12:42:11 [BAT] 3.73V  60%  charging:0
+12:42:21 [BAT] 3.74V  61%  charging:0
+12:42:31 [BAT] 4.09V  91%  charging:0
+12:42:41 [BAT] 4.11V  92%  charging:0
+12:42:51 [BAT] 3.72V  59%  charging:0
+12:43:01 [BAT] 3.73V  60%  charging:0
+12:43:11 [BAT] 4.11V  92%  charging:0
+12:43:21 [BAT] 4.09V  91%  charging:0
+12:43:31 [BAT] 3.73V  60%  charging:0
+12:43:41 [BAT] 3.73V  60%  charging:0
+12:43:51 [BAT] 4.09V  91%  charging:0
+12:44:01 [BAT] 4.11V  92%  charging:0
+12:44:11 [BAT] 4.13V  93%  charging:0
+12:44:21 [BAT] 3.72V  59%  charging:0
+12:44:31 [BAT] 3.74V  61%  charging:0
+12:44:41 [BAT] 4.12V  92%  charging:0
+12:44:51 [BAT] 4.12V  92%  charging:0
+12:45:01 [BAT] 4.13V  93%  charging:0
+12:45:11 [BAT] 3.73V  60%  charging:0
+12:45:21 [BAT] 3.73V  60%  charging:0
+12:45:31 [BAT] 3.72V  59%  charging:0
+12:45:41 [BAT] 4.09V  91%  charging:0
+12:45:51 [BAT] 4.11V  92%  charging:0
+12:46:01 [BAT] 4.12V  92%  charging:0
+12:46:11 [BAT] 3.73V  60%  charging:0
+12:46:21 [BAT] 3.72V  59%  charging:0
+12:46:31 [BAT] 4.12V  92%  charging:0
+12:46:41 [BAT] 4.12V  92%  charging:0
+12:46:51 [BAT] 4.13V  93%  charging:0
+12:47:01 [BAT] 4.12V  92%  charging:0
+12:47:11 [BAT] 4.13V  93%  charging:0
+12:47:21 [BAT] 3.72V  59%  charging:0
+12:47:31 [BAT] 3.72V  59%  charging:0
+12:47:41 [BAT] 3.73V  60%  charging:0
+12:47:49 [BTN] UP #8  0→1
+12:47:49 [CMD] 0→1 seq:8
+12:47:49 [CMD] attempt 1/3
+12:47:50 [CMD] timeout attempt 1
+12:47:50 [CMD] attempt 2/3
+12:47:50 [CMD] ACK  confirmed:1
+12:47:51 [BAT] 4.11V  92%  charging:0
+12:47:52 [BTN] UP #9  1→2
+12:47:52 [CMD] 1→2 seq:9
+12:47:52 [CMD] attempt 1/3
+12:47:52 [CMD] ACK  confirmed:2
+12:48:01 [BAT] 4.09V  91%  charging:0
+12:48:02 [BTN] UP #10  2→3
+12:48:02 [CMD] 2→3 seq:10
+12:48:02 [CMD] attempt 1/3
+12:48:02 [CMD] ACK  confirmed:3
+12:48:05 [BTN] UP #11  3→4
+12:48:05 [CMD] 3→4 seq:11
+12:48:05 [CMD] attempt 1/3
+12:48:05 [CMD] ACK  confirmed:4
+12:48:07 [BTN] UP #12  4→5
+12:48:07 [CMD] 4→5 seq:12
+12:48:07 [CMD] attempt 1/3
+12:48:08 [CMD] ACK  confirmed:5
+12:48:10 [BTN] UP #13  5→6
+12:48:10 [CMD] 5→6 seq:13
+12:48:10 [CMD] attempt 1/3
+12:48:10 [CMD] ACK  confirmed:6
+12:48:11 [BAT] 3.73V  60%  charging:0
+12:48:12 [BTN] UP #14  at MAX
+12:48:15 [BTN] DN_EMERGENCY #15  desired:6→0
+12:48:15 [CMD] 6→0 seq:14
+12:48:15 [CMD] attempt 1/3
+12:48:15 [CMD] ACK  confirmed:0
+12:48:19 [BTN] UP #16  0→1
+12:48:19 [CMD] 0→1 seq:15
+12:48:19 [CMD] attempt 1/3
+12:48:19 [CMD] ACK  confirmed:1
+12:48:21 [BAT] 3.74V  61%  charging:0
+12:48:24 [BTN] UP #17  1→2
+12:48:24 [CMD] 1→2 seq:16
+12:48:24 [CMD] attempt 1/3
+12:48:24 [CMD] ACK  confirmed:2
+12:48:28 [BTN] UP #18  2→3
+12:48:28 [CMD] 2→3 seq:17
+12:48:28 [CMD] attempt 1/3
+12:48:28 [CMD] ACK  confirmed:3
+12:48:31 [BAT] 3.72V  59%  charging:0
+12:48:35 [BTN] UP #19  3→4
+12:48:35 [CMD] 3→4 seq:18
+12:48:35 [CMD] attempt 1/3
+12:48:35 [CMD] timeout attempt 1
+12:48:35 [CMD] attempt 2/3
+12:48:35 [CMD] ACK  confirmed:4
+12:48:41 [BAT] 4.08V  90%  charging:0
+12:48:43 [BTN] UP #20  4→5
+12:48:43 [CMD] 4→5 seq:19
+12:48:43 [CMD] attempt 1/3
+12:48:43 [CMD] ACK  confirmed:5
+12:48:47 [BTN] UP #21  5→6
+12:48:47 [CMD] 5→6 seq:20
+12:48:47 [CMD] attempt 1/3
+12:48:47 [CMD] ACK  confirmed:6
+12:48:49 [BTN] DN_SINGLE #22  6→5
+12:48:49 [CMD] 6→5 seq:21
+12:48:49 [CMD] attempt 1/3
+12:48:50 [CMD] ACK  confirmed:5
+12:48:51 [BAT] 4.11V  92%  charging:0
+12:48:52 [BTN] DN_SINGLE #23  5→4
+12:48:52 [CMD] 5→4 seq:22
+12:48:52 [CMD] attempt 1/3
+12:48:52 [CMD] ACK  confirmed:4
+12:48:55 [BTN] DN_SINGLE #24  4→3
+12:48:55 [CMD] 4→3 seq:23
+12:48:55 [CMD] attempt 1/3
+12:48:55 [CMD] ACK  confirmed:3
+12:48:59 [BTN] UP #25  3→4
+12:48:59 [CMD] 3→4 seq:24
+12:48:59 [CMD] attempt 1/3
+12:48:59 [CMD] ACK  confirmed:4
+12:49:01 [BTN] UP #26  4→5
+12:49:01 [CMD] 4→5 seq:25
+12:49:01 [CMD] attempt 1/3
+12:49:01 [CMD] ACK  confirmed:5
+12:49:01 [BAT] 3.72V  59%  charging:0
+12:49:03 [BTN] DN_SINGLE #27  5→4
+12:49:03 [CMD] 5→4 seq:26
+12:49:03 [CMD] attempt 1/3
+12:49:03 [CMD] ACK  confirmed:4
+12:49:05 [BTN] DN_SINGLE #28  4→3
+12:49:05 [CMD] 4→3 seq:27
+12:49:05 [CMD] attempt 1/3
+12:49:05 [CMD] ACK  confirmed:3
+12:49:07 [BTN] DN_EMERGENCY #29  desired:3→0
+12:49:07 [CMD] 3→0 seq:28
+12:49:07 [CMD] attempt 1/3
+12:49:07 [CMD] ACK  confirmed:0
+12:49:11 [BAT] 3.73V  60%  charging:0
+12:49:21 [BAT] 4.12V  92%  charging:0
+12:49:31 [BAT] 3.73V  60%  charging:0
+12:49:41 [BAT] 3.73V  60%  charging:0
+12:49:51 [BAT] 4.09V  91%  charging:0
+12:50:01 [BAT] 4.11V  92%  charging:0
+12:50:11 [BAT] 3.73V  60%  charging:0
+12:50:21 [BAT] 3.73V  60%  charging:0
+12:50:31 [BAT] 4.11V  92%  charging:0
+12:50:41 [BAT] 4.12V  92%  charging:0
+12:50:51 [BAT] 3.73V  60%  charging:0

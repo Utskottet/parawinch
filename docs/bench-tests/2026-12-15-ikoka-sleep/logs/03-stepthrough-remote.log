@@ -1,0 +1,228 @@
+13:06:56.422 --- opened COM8
+13:06:59.002 [BTN] DN_EMERGENCY #2  desired:1→0
+13:06:59.002 [CMD] 1→0 seq:2
+13:06:59.002 [CMD] attempt 1/3
+13:06:59.322 [CMD] timeout attempt 1
+13:06:59.322 [CMD] attempt 2/3
+13:06:59.583 [CMD] ACK  confirmed:0
+13:07:03.376 [BTN] UP #3  0→1
+13:07:03.376 [CMD] 0→1 seq:3
+13:07:03.376 [CMD] attempt 1/3
+13:07:03.637 [CMD] ACK  confirmed:1
+13:07:05.163 [BAT] 4.09V  91%  charging:0
+13:07:06.027 [BTN] UP #4  1→2
+13:07:06.027 [CMD] 1→2 seq:4
+13:07:06.028 [CMD] attempt 1/3
+13:07:06.347 [CMD] timeout attempt 1
+13:07:06.347 [CMD] attempt 2/3
+13:07:06.608 [CMD] ACK  confirmed:2
+13:07:08.065 [BTN] UP #5  2→3
+13:07:08.065 [CMD] 2→3 seq:5
+13:07:08.065 [CMD] attempt 1/3
+13:07:08.386 [CMD] timeout attempt 1
+13:07:08.387 [CMD] attempt 2/3
+13:07:08.647 [CMD] ACK  confirmed:3
+13:07:10.421 [BTN] UP #6  3→4
+13:07:10.421 [CMD] 3→4 seq:6
+13:07:10.422 [CMD] attempt 1/3
+13:07:10.682 [CMD] ACK  confirmed:4
+13:07:13.122 [BTN] UP #7  4→5
+13:07:13.122 [CMD] 4→5 seq:7
+13:07:13.122 [CMD] attempt 1/3
+13:07:13.383 [CMD] ACK  confirmed:5
+13:07:15.153 [BTN] DN_SINGLE #8  5→4
+13:07:15.155 [CMD] 5→4 seq:8
+13:07:15.155 [CMD] attempt 1/3
+13:07:15.415 [CMD] ACK  confirmed:4
+13:07:15.415 [BAT] 3.72V  59%  charging:0
+13:07:17.746 [BTN] DN_SINGLE #9  4→3
+13:07:17.746 [CMD] 4→3 seq:9
+13:07:17.746 [CMD] attempt 1/3
+13:07:18.008 [CMD] ACK  confirmed:3
+13:07:24.363 [BTN] DN_SINGLE #10  3→2
+13:07:24.363 [CMD] 3→2 seq:10
+13:07:24.363 [CMD] attempt 1/3
+13:07:24.624 [CMD] ACK  confirmed:2
+13:07:25.413 [BAT] 3.74V  61%  charging:0
+13:07:30.728 [BTN] DN_SINGLE #11  2→1
+13:07:30.730 [CMD] 2→1 seq:11
+13:07:30.730 [CMD] attempt 1/3
+13:07:30.989 [CMD] ACK  confirmed:1
+13:07:33.221 [BTN] DN_EMERGENCY #12  desired:1→0
+13:07:33.221 [CMD] 1→0 seq:12
+13:07:33.222 [CMD] attempt 1/3
+13:07:33.481 [CMD] ACK  confirmed:0
+13:07:35.413 [BAT] 4.11V  92%  charging:0
+13:07:45.413 [BAT] 3.73V  60%  charging:0
+13:07:55.413 [BAT] 3.73V  60%  charging:0
+13:08:05.413 [BAT] 4.09V  91%  charging:0
+13:08:15.413 [BAT] 3.71V  59%  charging:0
+13:08:25.413 [BAT] 3.73V  60%  charging:0
+13:08:35.413 [BAT] 4.12V  92%  charging:0
+13:08:45.413 [BAT] 3.73V  60%  charging:0
+13:08:54.226 [BTN] UP #13  0→1
+13:08:54.227 [CMD] 0→1 seq:13
+13:08:54.227 [CMD] attempt 1/3
+13:08:54.487 [CMD] ACK  confirmed:1
+13:08:55.413 [BAT] 3.72V  59%  charging:0
+13:08:56.650 [BTN] UP #14  1→2
+13:08:56.650 [CMD] 1→2 seq:14
+13:08:56.650 [CMD] attempt 1/3
+13:08:56.911 [CMD] ACK  confirmed:2
+13:08:58.382 [BTN] UP #15  2→3
+13:08:58.383 [CMD] 2→3 seq:15
+13:08:58.383 [CMD] attempt 1/3
+13:08:58.643 [CMD] ACK  confirmed:3
+13:08:59.918 [BTN] UP #16  3→4
+13:08:59.918 [CMD] 3→4 seq:16
+13:08:59.918 [CMD] attempt 1/3
+13:09:00.237 [CMD] timeout attempt 1
+13:09:00.237 [CMD] attempt 2/3
+13:09:00.499 [CMD] ACK  confirmed:4
+13:09:02.322 [BTN] DN_SINGLE #17  4→3
+13:09:02.322 [CMD] 4→3 seq:17
+13:09:02.322 [CMD] attempt 1/3
+13:09:02.584 [CMD] ACK  confirmed:3
+13:09:05.412 [BAT] 4.11V  92%  charging:0
+13:09:12.922 [BTN] DN_SINGLE #18  3→2
+13:09:12.922 [CMD] 3→2 seq:18
+13:09:12.922 [CMD] attempt 1/3
+13:09:13.241 [CMD] timeout attempt 1
+13:09:13.242 [CMD] attempt 2/3
+13:09:13.502 [CMD] ACK  confirmed:2
+13:09:14.753 [BTN] UP #19  2→3
+13:09:14.753 [CMD] 2→3 seq:19
+13:09:14.755 [CMD] attempt 1/3
+13:09:15.015 [CMD] ACK  confirmed:3
+13:09:15.412 [BAT] 4.09V  91%  charging:0
+13:09:16.245 [BTN] UP #20  3→4
+13:09:16.245 [CMD] 3→4 seq:20
+13:09:16.245 [CMD] attempt 1/3
+13:09:16.507 [CMD] ACK  confirmed:4
+13:09:18.066 [BTN] UP #21  4→5
+13:09:18.066 [CMD] 4→5 seq:21
+13:09:18.066 [CMD] attempt 1/3
+13:09:18.386 [CMD] timeout attempt 1
+13:09:18.387 [CMD] attempt 2/3
+13:09:18.647 [CMD] ACK  confirmed:5
+13:09:20.877 [BTN] DN_SINGLE #22  5→4
+13:09:20.877 [CMD] 5→4 seq:22
+13:09:20.878 [CMD] attempt 1/3
+13:09:21.138 [CMD] ACK  confirmed:4
+13:09:23.703 [BTN] UP #23  4→5
+13:09:23.703 [CMD] 4→5 seq:23
+13:09:23.703 [CMD] attempt 1/3
+13:09:23.964 [CMD] ACK  confirmed:5
+13:09:25.412 [BAT] 3.72V  59%  charging:0
+13:09:25.748 [BTN] UP #24  5→6
+13:09:25.748 [CMD] 5→6 seq:24
+13:09:25.749 [CMD] attempt 1/3
+13:09:26.010 [CMD] ACK  confirmed:6
+13:09:27.799 [BTN] DN_SINGLE #25  6→5
+13:09:27.799 [CMD] 6→5 seq:25
+13:09:27.801 [CMD] attempt 1/3
+13:09:28.061 [CMD] ACK  confirmed:5
+13:09:29.705 [BTN] UP #26  5→6
+13:09:29.705 [CMD] 5→6 seq:26
+13:09:29.706 [CMD] attempt 1/3
+13:09:29.966 [CMD] ACK  confirmed:6
+13:09:35.412 [BAT] 4.11V  92%  charging:0
+13:09:37.768 [BTN] DN_SINGLE #27  6→5
+13:09:37.768 [CMD] 6→5 seq:27
+13:09:37.768 [CMD] attempt 1/3
+13:09:38.030 [CMD] ACK  confirmed:5
+13:09:44.734 [BTN] DN_SINGLE #28  5→4
+13:09:44.734 [CMD] 5→4 seq:28
+13:09:44.734 [CMD] attempt 1/3
+13:09:44.995 [CMD] ACK  confirmed:4
+13:09:45.412 [BAT] 3.73V  60%  charging:0
+13:09:47.376 [BTN] UP #29  4→5
+13:09:47.376 [CMD] 4→5 seq:29
+13:09:47.378 [CMD] attempt 1/3
+13:09:47.638 [CMD] ACK  confirmed:5
+13:09:49.424 [BTN] DN_SINGLE #30  5→4
+13:09:49.424 [CMD] 5→4 seq:30
+13:09:49.425 [CMD] attempt 1/3
+13:09:49.685 [CMD] ACK  confirmed:4
+13:09:51.193 [BTN] DN_SINGLE #31  4→3
+13:09:51.194 [CMD] 4→3 seq:31
+13:09:51.195 [CMD] attempt 1/3
+13:09:51.515 [CMD] timeout attempt 1
+13:09:51.515 [CMD] attempt 2/3
+13:09:51.775 [CMD] ACK  confirmed:3
+13:09:53.591 [BTN] DN_SINGLE #32  3→2
+13:09:53.591 [CMD] 3→2 seq:32
+13:09:53.591 [CMD] attempt 1/3
+13:09:53.852 [CMD] ACK  confirmed:2
+13:09:55.411 [BAT] 3.72V  59%  charging:0
+13:09:55.427 [BTN] UP #33  2→3
+13:09:55.427 [CMD] 2→3 seq:33
+13:09:55.427 [CMD] attempt 1/3
+13:09:55.688 [CMD] ACK  confirmed:3
+13:09:56.039 [BTN] UP #34  3→4
+13:09:56.039 [CMD] 3→4 seq:34
+13:09:56.040 [CMD] attempt 1/3
+13:09:56.360 [CMD] timeout attempt 1
+13:09:56.360 [CMD] attempt 2/3
+13:09:56.621 [CMD] ACK  confirmed:4
+13:09:58.739 [BTN] UP #35  4→5
+13:09:58.739 [CMD] 4→5 seq:35
+13:09:58.739 [CMD] attempt 1/3
+13:09:59.000 [CMD] ACK  confirmed:5
+13:10:01.093 [BTN] UP #36  5→6
+13:10:01.093 [CMD] 5→6 seq:36
+13:10:01.093 [CMD] attempt 1/3
+13:10:01.413 [CMD] timeout attempt 1
+13:10:01.414 [CMD] attempt 2/3
+13:10:01.675 [CMD] ACK  confirmed:6
+13:10:05.411 [BAT] 4.11V  92%  charging:0
+13:10:08.751 [BTN] DN_SINGLE #37  6→5
+13:10:08.751 [CMD] 6→5 seq:37
+13:10:08.751 [CMD] attempt 1/3
+13:10:09.013 [CMD] ACK  confirmed:5
+13:10:15.411 [BAT] 3.72V  59%  charging:0
+13:10:17.821 [BTN] DN_SINGLE #38  5→4
+13:10:17.821 [CMD] 5→4 seq:38
+13:10:17.822 [CMD] attempt 1/3
+13:10:18.084 [CMD] ACK  confirmed:4
+13:10:20.457 [BTN] UP #39  4→5
+13:10:20.457 [CMD] 4→5 seq:39
+13:10:20.457 [CMD] attempt 1/3
+13:10:20.718 [CMD] ACK  confirmed:5
+13:10:21.859 [BTN] DN_SINGLE #40  5→4
+13:10:21.859 [CMD] 5→4 seq:40
+13:10:21.859 [CMD] attempt 1/3
+13:10:22.120 [CMD] ACK  confirmed:4
+13:10:23.317 [BTN] DN_SINGLE #41  4→3
+13:10:23.317 [CMD] 4→3 seq:41
+13:10:23.318 [CMD] attempt 1/3
+13:10:23.578 [CMD] ACK  confirmed:3
+13:10:25.113 [BTN] DN_SINGLE #42  3→2
+13:10:25.113 [CMD] 3→2 seq:42
+13:10:25.113 [CMD] attempt 1/3
+13:10:25.433 [CMD] timeout attempt 1
+13:10:25.433 [CMD] attempt 2/3
+13:10:25.694 [CMD] ACK  confirmed:2
+13:10:25.694 [BAT] 4.11V  92%  charging:0
+13:10:26.768 [BTN] DN_SINGLE #43  2→1
+13:10:26.768 [CMD] 2→1 seq:43
+13:10:26.769 [CMD] attempt 1/3
+13:10:27.029 [CMD] ACK  confirmed:1
+13:10:31.882 [BTN] UP #44  1→2
+13:10:31.882 [CMD] 1→2 seq:44
+13:10:31.882 [CMD] attempt 1/3
+13:10:32.143 [CMD] ACK  confirmed:2
+13:10:35.066 [BTN] DN_EMERGENCY #45  desired:2→0
+13:10:35.067 [CMD] 2→0 seq:45
+13:10:35.067 [CMD] attempt 1/3
+13:10:35.387 [CMD] timeout attempt 1
+13:10:35.387 [CMD] attempt 2/3
+13:10:35.647 [CMD] ACK  confirmed:0
+13:10:35.694 [BAT] 3.72V  59%  charging:0
+13:10:45.694 [BAT] 4.11V  92%  charging:0
+13:10:55.695 [BAT] 4.11V  92%  charging:0
+13:11:05.693 [BAT] 3.72V  59%  charging:0
+13:11:15.693 [BAT] 4.11V  92%  charging:0
+13:11:25.693 [BAT] 4.11V  92%  charging:0
+13:11:35.693 [BAT] 3.73V  60%  charging:0
+13:11:45.694 [BAT] 4.13V  93%  charging:0

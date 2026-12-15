@@ -1,0 +1,521 @@
+13:06:56.426 --- opened COM10
+13:06:57.132 ^ METRICS  seq:12  state:SPD-1  dist:46m  2.5A  50.38V
+13:06:58.132 ^ METRICS  seq:13  state:SPD-1  dist:47m  2.5A  50.37V
+13:06:59.132 ^ METRICS  seq:14  state:SPD-1  dist:48m  2.5A  50.37V
+13:06:59.441 -----------------------------------------
+13:06:59.441 V CMD RECEIVED  seq:2  state:0 (STOP)
+13:06:59.441   RSSI: -19.0 dBm   SNR: 10.2 dB
+13:06:59.442   Total rx: 2  CRC errors: 0  cmd loss: 0%
+13:06:59.580   ^ ACK sent      seq:2
+13:07:00.132 ^ METRICS  seq:15  state:STOP  dist:48m  0.0A  50.37V
+13:07:01.132 ^ METRICS  seq:16  state:STOP  dist:48m  0.0A  50.37V
+13:07:02.132 ^ METRICS  seq:17  state:STOP  dist:48m  0.0A  50.37V
+13:07:03.132 ^ METRICS  seq:18  state:STOP  dist:48m  0.0A  50.36V
+13:07:03.495 -----------------------------------------
+13:07:03.495 V CMD RECEIVED  seq:3  state:1 (SPD-1)
+13:07:03.495   RSSI: -19.0 dBm   SNR: 10.8 dB
+13:07:03.496   Total rx: 3  CRC errors: 0  cmd loss: 0%
+13:07:03.634   ^ ACK sent      seq:3
+13:07:04.133 ^ METRICS  seq:19  state:SPD-1  dist:49m  2.5A  50.36V
+13:07:05.132 ^ METRICS  seq:20  state:SPD-1  dist:50m  2.5A  50.36V
+13:07:06.132 ^ METRICS  seq:21  state:SPD-1  dist:51m  2.5A  50.36V
+13:07:06.466 -----------------------------------------
+13:07:06.467 V CMD RECEIVED  seq:4  state:2 (SPD-2)
+13:07:06.467   RSSI: -20.0 dBm   SNR: 10.5 dB
+13:07:06.468   Total rx: 4  CRC errors: 0  cmd loss: 0%
+13:07:06.605   ^ ACK sent      seq:4
+13:07:07.132 ^ METRICS  seq:22  state:SPD-2  dist:52m  5.0A  50.36V
+13:07:08.131 ^ METRICS  seq:23  state:SPD-2  dist:53m  5.0A  50.35V
+13:07:08.504 -----------------------------------------
+13:07:08.505 V CMD RECEIVED  seq:5  state:3 (SPD-3)
+13:07:08.505   RSSI: -20.0 dBm   SNR: 11.2 dB
+13:07:08.506   Total rx: 5  CRC errors: 0  cmd loss: 0%
+13:07:08.643   ^ ACK sent      seq:5
+13:07:09.132 ^ METRICS  seq:24  state:SPD-3  dist:54m  7.5A  50.35V
+13:07:10.132 ^ METRICS  seq:25  state:SPD-3  dist:55m  7.5A  50.35V
+13:07:10.539 -----------------------------------------
+13:07:10.540 V CMD RECEIVED  seq:6  state:4 (SPD-4)
+13:07:10.540   RSSI: -20.0 dBm   SNR: 10.8 dB
+13:07:10.541   Total rx: 6  CRC errors: 0  cmd loss: 0%
+13:07:10.679   ^ ACK sent      seq:6
+13:07:11.132 ^ METRICS  seq:26  state:SPD-4  dist:56m  10.0A  50.35V
+13:07:12.132 ^ METRICS  seq:27  state:SPD-4  dist:57m  10.0A  50.35V
+13:07:13.132 ^ METRICS  seq:28  state:SPD-4  dist:58m  10.0A  50.34V
+13:07:13.240 -----------------------------------------
+13:07:13.241 V CMD RECEIVED  seq:7  state:5 (SPD-5)
+13:07:13.241   RSSI: -20.0 dBm   SNR: 10.2 dB
+13:07:13.242   Total rx: 7  CRC errors: 0  cmd loss: 0%
+13:07:13.379   ^ ACK sent      seq:7
+13:07:14.131 ^ METRICS  seq:29  state:SPD-5  dist:59m  12.5A  50.34V
+13:07:15.131 ^ METRICS  seq:30  state:SPD-5  dist:60m  12.5A  50.34V
+13:07:15.271 -----------------------------------------
+13:07:15.272 V CMD RECEIVED  seq:8  state:4 (SPD-4)
+13:07:15.272   RSSI: -20.0 dBm   SNR: 11.0 dB
+13:07:15.273   Total rx: 8  CRC errors: 0  cmd loss: 0%
+13:07:15.410   ^ ACK sent      seq:8
+13:07:16.132 ^ METRICS  seq:31  state:SPD-4  dist:61m  10.0A  50.34V
+13:07:16.821 [DISPLAY] full refresh
+13:07:17.132 ^ METRICS  seq:32  state:SPD-4  dist:62m  10.0A  50.34V
+13:07:17.864 -----------------------------------------
+13:07:17.865 V CMD RECEIVED  seq:9  state:3 (SPD-3)
+13:07:17.865   RSSI: -20.0 dBm   SNR: 10.8 dB
+13:07:17.865   Total rx: 9  CRC errors: 0  cmd loss: 0%
+13:07:18.004   ^ ACK sent      seq:9
+13:07:18.175 ^ METRICS  seq:33  state:SPD-3  dist:63m  7.5A  50.33V
+13:07:19.174 ^ METRICS  seq:34  state:SPD-3  dist:64m  7.5A  50.33V
+13:07:20.174 ^ METRICS  seq:35  state:SPD-3  dist:65m  7.5A  50.33V
+13:07:21.174 ^ METRICS  seq:36  state:SPD-3  dist:66m  7.5A  50.33V
+13:07:22.174 ^ METRICS  seq:37  state:SPD-3  dist:67m  7.5A  50.33V
+13:07:23.175 ^ METRICS  seq:38  state:SPD-3  dist:68m  7.5A  50.32V
+13:07:24.174 ^ METRICS  seq:39  state:SPD-3  dist:69m  7.5A  50.32V
+13:07:24.481 -----------------------------------------
+13:07:24.482 V CMD RECEIVED  seq:10  state:2 (SPD-2)
+13:07:24.482   RSSI: -20.0 dBm   SNR: 10.0 dB
+13:07:24.483   Total rx: 10  CRC errors: 0  cmd loss: 0%
+13:07:24.621   ^ ACK sent      seq:10
+13:07:25.174 ^ METRICS  seq:40  state:SPD-2  dist:70m  5.0A  50.32V
+13:07:26.174 ^ METRICS  seq:41  state:SPD-2  dist:71m  5.0A  50.32V
+13:07:27.174 ^ METRICS  seq:42  state:SPD-2  dist:72m  5.0A  50.32V
+13:07:28.174 ^ METRICS  seq:43  state:SPD-2  dist:73m  5.0A  50.31V
+13:07:29.174 ^ METRICS  seq:44  state:SPD-2  dist:74m  5.0A  50.31V
+13:07:30.174 ^ METRICS  seq:45  state:SPD-2  dist:75m  5.0A  50.31V
+13:07:30.847 -----------------------------------------
+13:07:30.849 V CMD RECEIVED  seq:11  state:1 (SPD-1)
+13:07:30.849   RSSI: -20.0 dBm   SNR: 10.5 dB
+13:07:30.850   Total rx: 11  CRC errors: 0  cmd loss: 0%
+13:07:30.987   ^ ACK sent      seq:11
+13:07:31.177 ^ METRICS  seq:46  state:SPD-1  dist:76m  2.5A  50.31V
+13:07:32.175 ^ METRICS  seq:47  state:SPD-1  dist:77m  2.5A  50.31V
+13:07:33.175 ^ METRICS  seq:48  state:SPD-1  dist:78m  2.5A  50.30V
+13:07:33.339 -----------------------------------------
+13:07:33.340 V CMD RECEIVED  seq:12  state:0 (STOP)
+13:07:33.340   RSSI: -20.0 dBm   SNR: 11.0 dB
+13:07:33.340   Total rx: 12  CRC errors: 0  cmd loss: 0%
+13:07:33.479   ^ ACK sent      seq:12
+13:07:34.175 ^ METRICS  seq:49  state:STOP  dist:78m  0.0A  50.30V
+13:07:35.176 ^ METRICS  seq:50  state:STOP  dist:78m  0.0A  50.30V
+13:07:36.174 ^ METRICS  seq:51  state:STOP  dist:78m  0.0A  50.30V
+13:07:37.175 ^ METRICS  seq:52  state:STOP  dist:78m  0.0A  50.30V
+13:07:38.175 ^ METRICS  seq:53  state:STOP  dist:78m  0.0A  50.29V
+13:07:39.175 ^ METRICS  seq:54  state:STOP  dist:78m  0.0A  50.29V
+13:07:40.176 ^ METRICS  seq:55  state:STOP  dist:78m  0.0A  50.29V
+13:07:41.175 ^ METRICS  seq:56  state:STOP  dist:78m  0.0A  50.29V
+13:07:42.174 ^ METRICS  seq:57  state:STOP  dist:78m  0.0A  50.29V
+13:07:43.175 ^ METRICS  seq:58  state:STOP  dist:78m  0.0A  50.28V
+13:07:44.175 ^ METRICS  seq:59  state:STOP  dist:78m  0.0A  50.28V
+13:07:45.175 ^ METRICS  seq:60  state:STOP  dist:78m  0.0A  50.28V
+13:07:46.174 ^ METRICS  seq:61  state:STOP  dist:78m  0.0A  50.28V
+13:07:47.175 ^ METRICS  seq:62  state:STOP  dist:78m  0.0A  50.28V
+13:07:48.174 ^ METRICS  seq:63  state:STOP  dist:78m  0.0A  50.27V
+13:07:49.176 ^ METRICS  seq:64  state:STOP  dist:78m  0.0A  50.27V
+13:07:50.174 ^ METRICS  seq:65  state:STOP  dist:78m  0.0A  50.27V
+13:07:51.174 ^ METRICS  seq:66  state:STOP  dist:78m  0.0A  50.27V
+13:07:52.175 ^ METRICS  seq:67  state:STOP  dist:78m  0.0A  50.27V
+13:07:53.175 ^ METRICS  seq:68  state:STOP  dist:78m  0.0A  50.26V
+13:07:54.174 ^ METRICS  seq:69  state:STOP  dist:78m  0.0A  50.26V
+13:07:55.174 ^ METRICS  seq:70  state:STOP  dist:78m  0.0A  50.26V
+13:07:56.174 ^ METRICS  seq:71  state:STOP  dist:78m  0.0A  50.26V
+13:07:57.174 ^ METRICS  seq:72  state:STOP  dist:78m  0.0A  50.26V
+13:07:58.174 ^ METRICS  seq:73  state:STOP  dist:78m  0.0A  50.25V
+13:07:59.174 ^ METRICS  seq:74  state:STOP  dist:78m  0.0A  50.25V
+13:08:00.174 ^ METRICS  seq:75  state:STOP  dist:78m  0.0A  50.25V
+13:08:01.175 ^ METRICS  seq:76  state:STOP  dist:78m  0.0A  50.25V
+13:08:02.175 ^ METRICS  seq:77  state:STOP  dist:78m  0.0A  50.25V
+13:08:03.174 ^ METRICS  seq:78  state:STOP  dist:78m  0.0A  50.24V
+13:08:04.174 ^ METRICS  seq:79  state:STOP  dist:78m  0.0A  50.24V
+13:08:05.174 ^ METRICS  seq:80  state:STOP  dist:78m  0.0A  50.24V
+13:08:06.174 ^ METRICS  seq:81  state:STOP  dist:78m  0.0A  50.24V
+13:08:07.174 ^ METRICS  seq:82  state:STOP  dist:78m  0.0A  50.24V
+13:08:08.174 ^ METRICS  seq:83  state:STOP  dist:78m  0.0A  50.23V
+13:08:09.174 ^ METRICS  seq:84  state:STOP  dist:78m  0.0A  50.23V
+13:08:10.174 ^ METRICS  seq:85  state:STOP  dist:78m  0.0A  50.23V
+13:08:11.174 ^ METRICS  seq:86  state:STOP  dist:78m  0.0A  50.23V
+13:08:12.174 ^ METRICS  seq:87  state:STOP  dist:78m  0.0A  50.23V
+13:08:13.174 ^ METRICS  seq:88  state:STOP  dist:78m  0.0A  50.22V
+13:08:14.173 ^ METRICS  seq:89  state:STOP  dist:78m  0.0A  50.22V
+13:08:15.176 ^ METRICS  seq:90  state:STOP  dist:78m  0.0A  50.22V
+13:08:16.175 ^ METRICS  seq:91  state:STOP  dist:78m  0.0A  50.22V
+13:08:17.174 ^ METRICS  seq:92  state:STOP  dist:78m  0.0A  50.22V
+13:08:18.174 ^ METRICS  seq:93  state:STOP  dist:78m  0.0A  50.21V
+13:08:19.175 ^ METRICS  seq:94  state:STOP  dist:78m  0.0A  50.21V
+13:08:20.175 ^ METRICS  seq:95  state:STOP  dist:78m  0.0A  50.21V
+13:08:21.175 ^ METRICS  seq:96  state:STOP  dist:78m  0.0A  50.21V
+13:08:22.174 ^ METRICS  seq:97  state:STOP  dist:78m  0.0A  50.21V
+13:08:23.175 ^ METRICS  seq:98  state:STOP  dist:78m  0.0A  50.20V
+13:08:24.175 ^ METRICS  seq:99  state:STOP  dist:78m  0.0A  50.20V
+13:08:25.175 ^ METRICS  seq:100  state:STOP  dist:78m  0.0A  50.20V
+13:08:26.175 ^ METRICS  seq:101  state:STOP  dist:78m  0.0A  50.20V
+13:08:27.174 ^ METRICS  seq:102  state:STOP  dist:78m  0.0A  50.20V
+13:08:28.174 ^ METRICS  seq:103  state:STOP  dist:78m  0.0A  50.19V
+13:08:29.174 ^ METRICS  seq:104  state:STOP  dist:78m  0.0A  50.19V
+13:08:30.174 ^ METRICS  seq:105  state:STOP  dist:78m  0.0A  50.19V
+13:08:31.175 ^ METRICS  seq:106  state:STOP  dist:78m  0.0A  50.19V
+13:08:32.174 ^ METRICS  seq:107  state:STOP  dist:78m  0.0A  50.19V
+13:08:33.175 ^ METRICS  seq:108  state:STOP  dist:78m  0.0A  50.18V
+13:08:34.175 ^ METRICS  seq:109  state:STOP  dist:78m  0.0A  50.18V
+13:08:35.174 ^ METRICS  seq:110  state:STOP  dist:78m  0.0A  50.18V
+13:08:36.175 ^ METRICS  seq:111  state:STOP  dist:78m  0.0A  50.18V
+13:08:37.174 ^ METRICS  seq:112  state:STOP  dist:78m  0.0A  50.18V
+13:08:38.175 ^ METRICS  seq:113  state:STOP  dist:78m  0.0A  50.17V
+13:08:39.175 ^ METRICS  seq:114  state:STOP  dist:78m  0.0A  50.17V
+13:08:40.174 ^ METRICS  seq:115  state:STOP  dist:78m  0.0A  50.17V
+13:08:41.175 ^ METRICS  seq:116  state:STOP  dist:78m  0.0A  50.17V
+13:08:42.175 ^ METRICS  seq:117  state:STOP  dist:78m  0.0A  50.17V
+13:08:43.174 ^ METRICS  seq:118  state:STOP  dist:78m  0.0A  50.16V
+13:08:44.174 ^ METRICS  seq:119  state:STOP  dist:78m  0.0A  50.16V
+13:08:45.174 ^ METRICS  seq:120  state:STOP  dist:78m  0.0A  50.16V
+13:08:46.174 ^ METRICS  seq:121  state:STOP  dist:78m  0.0A  50.16V
+13:08:47.174 ^ METRICS  seq:122  state:STOP  dist:78m  0.0A  50.16V
+13:08:48.174 ^ METRICS  seq:123  state:STOP  dist:78m  0.0A  50.15V
+13:08:49.174 ^ METRICS  seq:124  state:STOP  dist:78m  0.0A  50.15V
+13:08:50.174 ^ METRICS  seq:125  state:STOP  dist:78m  0.0A  50.15V
+13:08:51.175 ^ METRICS  seq:126  state:STOP  dist:78m  0.0A  50.15V
+13:08:52.174 ^ METRICS  seq:127  state:STOP  dist:78m  0.0A  50.15V
+13:08:53.174 ^ METRICS  seq:128  state:STOP  dist:78m  0.0A  50.14V
+13:08:54.174 ^ METRICS  seq:129  state:STOP  dist:78m  0.0A  50.14V
+13:08:54.344 -----------------------------------------
+13:08:54.345 V CMD RECEIVED  seq:13  state:1 (SPD-1)
+13:08:54.345   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:08:54.346   Total rx: 13  CRC errors: 0  cmd loss: 0%
+13:08:54.485   ^ ACK sent      seq:13
+13:08:55.177 ^ METRICS  seq:130  state:SPD-1  dist:79m  2.5A  50.14V
+13:08:56.174 ^ METRICS  seq:131  state:SPD-1  dist:80m  2.5A  50.14V
+13:08:56.768 -----------------------------------------
+13:08:56.768 V CMD RECEIVED  seq:14  state:2 (SPD-2)
+13:08:56.769   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:08:56.770   Total rx: 14  CRC errors: 0  cmd loss: 0%
+13:08:56.908   ^ ACK sent      seq:14
+13:08:57.175 ^ METRICS  seq:132  state:SPD-2  dist:81m  5.0A  50.14V
+13:08:58.174 ^ METRICS  seq:133  state:SPD-2  dist:82m  5.0A  50.13V
+13:08:58.501 -----------------------------------------
+13:08:58.501 V CMD RECEIVED  seq:15  state:3 (SPD-3)
+13:08:58.502   RSSI: -12.0 dBm   SNR: 10.8 dB
+13:08:58.502   Total rx: 15  CRC errors: 0  cmd loss: 0%
+13:08:58.640   ^ ACK sent      seq:15
+13:08:59.174 ^ METRICS  seq:134  state:SPD-3  dist:83m  7.5A  50.13V
+13:09:00.174 ^ METRICS  seq:135  state:SPD-3  dist:84m  7.5A  50.13V
+13:09:00.355 -----------------------------------------
+13:09:00.356 V CMD RECEIVED  seq:16  state:4 (SPD-4)
+13:09:00.356   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:09:00.357   Total rx: 16  CRC errors: 0  cmd loss: 0%
+13:09:00.495   ^ ACK sent      seq:16
+13:09:01.174 ^ METRICS  seq:136  state:SPD-4  dist:85m  10.0A  50.13V
+13:09:02.175 ^ METRICS  seq:137  state:SPD-4  dist:86m  10.0A  50.13V
+13:09:02.441 -----------------------------------------
+13:09:02.442 V CMD RECEIVED  seq:17  state:3 (SPD-3)
+13:09:02.442 [DISPLAY] full refresh
+13:09:02.442   RSSI: -14.0 dBm   SNR: 10.8 dB
+13:09:02.443   Total rx: 17  CRC errors: 0  cmd loss: 0%
+13:09:02.581   ^ ACK sent      seq:17
+13:09:03.175 ^ METRICS  seq:138  state:SPD-3  dist:87m  7.5A  50.12V
+13:09:04.176 ^ METRICS  seq:139  state:SPD-3  dist:88m  7.5A  50.12V
+13:09:05.175 ^ METRICS  seq:140  state:SPD-3  dist:89m  7.5A  50.12V
+13:09:06.175 ^ METRICS  seq:141  state:SPD-3  dist:90m  7.5A  50.12V
+13:09:07.175 ^ METRICS  seq:142  state:SPD-3  dist:91m  7.5A  50.12V
+13:09:08.176 ^ METRICS  seq:143  state:SPD-3  dist:92m  7.5A  50.11V
+13:09:09.175 ^ METRICS  seq:144  state:SPD-3  dist:93m  7.5A  50.11V
+13:09:10.174 ^ METRICS  seq:145  state:SPD-3  dist:94m  7.5A  50.11V
+13:09:11.175 ^ METRICS  seq:146  state:SPD-3  dist:95m  7.5A  50.11V
+13:09:12.175 ^ METRICS  seq:147  state:SPD-3  dist:96m  7.5A  50.11V
+13:09:13.176 ^ METRICS  seq:148  state:SPD-3  dist:97m  7.5A  50.10V
+13:09:13.359 -----------------------------------------
+13:09:13.360 V CMD RECEIVED  seq:18  state:2 (SPD-2)
+13:09:13.360   RSSI: -12.0 dBm   SNR: 10.8 dB
+13:09:13.361   Total rx: 18  CRC errors: 0  cmd loss: 0%
+13:09:13.499   ^ ACK sent      seq:18
+13:09:14.174 ^ METRICS  seq:149  state:SPD-2  dist:98m  5.0A  50.10V
+13:09:14.872 -----------------------------------------
+13:09:14.872 V CMD RECEIVED  seq:19  state:3 (SPD-3)
+13:09:14.872   RSSI: -12.0 dBm   SNR: 10.8 dB
+13:09:14.872   Total rx: 19  CRC errors: 0  cmd loss: 0%
+13:09:15.012   ^ ACK sent      seq:19
+13:09:15.182 ^ METRICS  seq:150  state:SPD-3  dist:99m  7.5A  50.10V
+13:09:16.182 ^ METRICS  seq:151  state:SPD-3  dist:100m  7.5A  50.10V
+13:09:16.363 -----------------------------------------
+13:09:16.363 V CMD RECEIVED  seq:20  state:4 (SPD-4)
+13:09:16.363   RSSI: -12.0 dBm   SNR: 10.8 dB
+13:09:16.364   Total rx: 20  CRC errors: 0  cmd loss: 0%
+13:09:16.503   ^ ACK sent      seq:20
+13:09:17.183 ^ METRICS  seq:152  state:SPD-4  dist:101m  10.0A  50.10V
+13:09:18.182 ^ METRICS  seq:153  state:SPD-4  dist:102m  10.0A  50.09V
+13:09:18.504 -----------------------------------------
+13:09:18.505 V CMD RECEIVED  seq:21  state:5 (SPD-5)
+13:09:18.505   RSSI: -12.0 dBm   SNR: 11.0 dB
+13:09:18.506   Total rx: 21  CRC errors: 0  cmd loss: 0%
+13:09:18.644   ^ ACK sent      seq:21
+13:09:19.182 ^ METRICS  seq:154  state:SPD-5  dist:103m  12.5A  50.09V
+13:09:20.181 ^ METRICS  seq:155  state:SPD-5  dist:104m  12.5A  50.09V
+13:09:20.995 -----------------------------------------
+13:09:20.996 V CMD RECEIVED  seq:22  state:4 (SPD-4)
+13:09:20.997   RSSI: -13.0 dBm   SNR: 10.5 dB
+13:09:20.998   Total rx: 22  CRC errors: 0  cmd loss: 0%
+13:09:21.135   ^ ACK sent      seq:22
+13:09:21.308 ^ METRICS  seq:156  state:SPD-4  dist:105m  10.0A  50.09V
+13:09:22.304 ^ METRICS  seq:157  state:SPD-4  dist:106m  10.0A  50.09V
+13:09:23.305 ^ METRICS  seq:158  state:SPD-4  dist:107m  10.0A  50.08V
+13:09:23.821 -----------------------------------------
+13:09:23.822 V CMD RECEIVED  seq:23  state:5 (SPD-5)
+13:09:23.822   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:09:23.822   Total rx: 23  CRC errors: 0  cmd loss: 0%
+13:09:23.961   ^ ACK sent      seq:23
+13:09:24.304 ^ METRICS  seq:159  state:SPD-5  dist:108m  12.5A  50.08V
+13:09:25.305 ^ METRICS  seq:160  state:SPD-5  dist:109m  12.5A  50.08V
+13:09:25.867 -----------------------------------------
+13:09:25.867 V CMD RECEIVED  seq:24  state:6 (SPD-6)
+13:09:25.867   RSSI: -13.0 dBm   SNR: 10.0 dB
+13:09:25.867   Total rx: 24  CRC errors: 0  cmd loss: 0%
+13:09:26.006   ^ ACK sent      seq:24
+13:09:26.304 ^ METRICS  seq:161  state:SPD-6  dist:110m  15.0A  50.08V
+13:09:27.306 ^ METRICS  seq:162  state:SPD-6  dist:111m  15.0A  50.08V
+13:09:27.918 -----------------------------------------
+13:09:27.919 V CMD RECEIVED  seq:25  state:5 (SPD-5)
+13:09:27.919   RSSI: -14.0 dBm   SNR: 11.0 dB
+13:09:27.919   Total rx: 25  CRC errors: 0  cmd loss: 0%
+13:09:28.057   ^ ACK sent      seq:25
+13:09:28.308 ^ METRICS  seq:163  state:SPD-5  dist:112m  12.5A  50.07V
+13:09:29.305 ^ METRICS  seq:164  state:SPD-5  dist:113m  12.5A  50.07V
+13:09:29.823 -----------------------------------------
+13:09:29.823 V CMD RECEIVED  seq:26  state:6 (SPD-6)
+13:09:29.823   RSSI: -13.0 dBm   SNR: 10.2 dB
+13:09:29.825   Total rx: 26  CRC errors: 0  cmd loss: 0%
+13:09:29.964   ^ ACK sent      seq:26
+13:09:30.305 ^ METRICS  seq:165  state:SPD-6  dist:114m  15.0A  50.07V
+13:09:30.621 [DISPLAY] full refresh
+13:09:31.305 ^ METRICS  seq:166  state:SPD-6  dist:115m  15.0A  50.07V
+13:09:32.304 ^ METRICS  seq:167  state:SPD-6  dist:116m  15.0A  50.07V
+13:09:33.305 ^ METRICS  seq:168  state:SPD-6  dist:117m  15.0A  50.06V
+13:09:34.305 ^ METRICS  seq:169  state:SPD-6  dist:118m  15.0A  50.06V
+13:09:35.305 ^ METRICS  seq:170  state:SPD-6  dist:119m  15.0A  50.06V
+13:09:36.305 ^ METRICS  seq:171  state:SPD-6  dist:120m  15.0A  50.06V
+13:09:37.305 ^ METRICS  seq:172  state:SPD-6  dist:121m  15.0A  50.06V
+13:09:37.886 -----------------------------------------
+13:09:37.887 V CMD RECEIVED  seq:27  state:5 (SPD-5)
+13:09:37.887   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:09:37.887   Total rx: 27  CRC errors: 0  cmd loss: 0%
+13:09:38.025   ^ ACK sent      seq:27
+13:09:38.305 ^ METRICS  seq:173  state:SPD-5  dist:122m  12.5A  50.05V
+13:09:39.305 ^ METRICS  seq:174  state:SPD-5  dist:123m  12.5A  50.05V
+13:09:40.305 ^ METRICS  seq:175  state:SPD-5  dist:124m  12.5A  50.05V
+13:09:41.305 ^ METRICS  seq:176  state:SPD-5  dist:125m  12.5A  50.05V
+13:09:42.306 ^ METRICS  seq:177  state:SPD-5  dist:126m  12.5A  50.05V
+13:09:43.304 ^ METRICS  seq:178  state:SPD-5  dist:127m  12.5A  50.04V
+13:09:44.305 ^ METRICS  seq:179  state:SPD-5  dist:128m  12.5A  50.04V
+13:09:44.852 -----------------------------------------
+13:09:44.853 V CMD RECEIVED  seq:28  state:4 (SPD-4)
+13:09:44.853   RSSI: -12.0 dBm   SNR: 10.8 dB
+13:09:44.854   Total rx: 28  CRC errors: 0  cmd loss: 0%
+13:09:44.992   ^ ACK sent      seq:28
+13:09:45.305 ^ METRICS  seq:180  state:SPD-4  dist:129m  10.0A  50.04V
+13:09:46.305 ^ METRICS  seq:181  state:SPD-4  dist:130m  10.0A  50.04V
+13:09:47.305 ^ METRICS  seq:182  state:SPD-4  dist:131m  10.0A  50.04V
+13:09:47.495 -----------------------------------------
+13:09:47.496 V CMD RECEIVED  seq:29  state:5 (SPD-5)
+13:09:47.496   RSSI: -12.0 dBm   SNR: 10.8 dB
+13:09:47.497   Total rx: 29  CRC errors: 0  cmd loss: 0%
+13:09:47.634   ^ ACK sent      seq:29
+13:09:48.305 ^ METRICS  seq:183  state:SPD-5  dist:132m  12.5A  50.03V
+13:09:49.304 ^ METRICS  seq:184  state:SPD-5  dist:133m  12.5A  50.03V
+13:09:49.542 -----------------------------------------
+13:09:49.542 V CMD RECEIVED  seq:30  state:4 (SPD-4)
+13:09:49.543   RSSI: -12.0 dBm   SNR: 10.2 dB
+13:09:49.544   Total rx: 30  CRC errors: 0  cmd loss: 0%
+13:09:49.683   ^ ACK sent      seq:30
+13:09:50.306 ^ METRICS  seq:185  state:SPD-4  dist:134m  10.0A  50.03V
+13:09:51.304 ^ METRICS  seq:186  state:SPD-4  dist:135m  10.0A  50.03V
+13:09:51.632 -----------------------------------------
+13:09:51.633 V CMD RECEIVED  seq:31  state:3 (SPD-3)
+13:09:51.633   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:09:51.633   Total rx: 31  CRC errors: 0  cmd loss: 0%
+13:09:51.772   ^ ACK sent      seq:31
+13:09:52.304 ^ METRICS  seq:187  state:SPD-3  dist:136m  7.5A  50.03V
+13:09:53.304 ^ METRICS  seq:188  state:SPD-3  dist:137m  7.5A  50.02V
+13:09:53.709 -----------------------------------------
+13:09:53.710 V CMD RECEIVED  seq:32  state:2 (SPD-2)
+13:09:53.710   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:09:53.710   Total rx: 32  CRC errors: 0  cmd loss: 0%
+13:09:53.849   ^ ACK sent      seq:32
+13:09:54.304 ^ METRICS  seq:189  state:SPD-2  dist:138m  5.0A  50.02V
+13:09:55.304 ^ METRICS  seq:190  state:SPD-2  dist:139m  5.0A  50.02V
+13:09:55.545 -----------------------------------------
+13:09:55.547 V CMD RECEIVED  seq:33  state:3 (SPD-3)
+13:09:55.547   RSSI: -11.0 dBm   SNR: 10.8 dB
+13:09:55.547   Total rx: 33  CRC errors: 0  cmd loss: 0%
+13:09:55.685   ^ ACK sent      seq:33
+13:09:56.304 ^ METRICS  seq:191  state:SPD-3  dist:140m  7.5A  50.02V
+13:09:56.478 -----------------------------------------
+13:09:56.478 V CMD RECEIVED  seq:34  state:4 (SPD-4)
+13:09:56.478   RSSI: -11.0 dBm   SNR: 11.0 dB
+13:09:56.480   Total rx: 34  CRC errors: 0  cmd loss: 0%
+13:09:56.617   ^ ACK sent      seq:34
+13:09:57.304 ^ METRICS  seq:192  state:SPD-4  dist:141m  10.0A  50.02V
+13:09:58.304 ^ METRICS  seq:193  state:SPD-4  dist:142m  10.0A  50.01V
+13:09:58.857 -----------------------------------------
+13:09:58.857 V CMD RECEIVED  seq:35  state:5 (SPD-5)
+13:09:58.857   RSSI: -11.0 dBm   SNR: 11.2 dB
+13:09:58.858   Total rx: 35  CRC errors: 0  cmd loss: 0%
+13:09:58.997   ^ ACK sent      seq:35
+13:09:59.305 ^ METRICS  seq:194  state:SPD-5  dist:143m  12.5A  50.01V
+13:10:00.304 ^ METRICS  seq:195  state:SPD-5  dist:144m  12.5A  50.01V
+13:10:01.304 ^ METRICS  seq:196  state:SPD-5  dist:145m  12.5A  50.01V
+13:10:01.532 -----------------------------------------
+13:10:01.532 V CMD RECEIVED  seq:36  state:6 (SPD-6)
+13:10:01.533   RSSI: -11.0 dBm   SNR: 10.5 dB
+13:10:01.533   Total rx: 36  CRC errors: 0  cmd loss: 0%
+13:10:01.651 [DISPLAY] full refresh
+13:10:01.672   ^ ACK sent      seq:36
+13:10:02.304 ^ METRICS  seq:197  state:SPD-6  dist:146m  15.0A  50.01V
+13:10:03.304 ^ METRICS  seq:198  state:SPD-6  dist:147m  15.0A  50.00V
+13:10:04.304 ^ METRICS  seq:199  state:SPD-6  dist:148m  15.0A  50.00V
+13:10:05.304 ^ METRICS  seq:200  state:SPD-6  dist:149m  15.0A  50.00V
+13:10:06.305 ^ METRICS  seq:201  state:SPD-6  dist:150m  15.0A  50.00V
+13:10:07.305 ^ METRICS  seq:202  state:SPD-6  dist:151m  15.0A  50.00V
+13:10:08.304 ^ METRICS  seq:203  state:SPD-6  dist:152m  15.0A  49.99V
+13:10:08.870 -----------------------------------------
+13:10:08.870 V CMD RECEIVED  seq:37  state:5 (SPD-5)
+13:10:08.871   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:10:08.871   Total rx: 37  CRC errors: 0  cmd loss: 0%
+13:10:09.009   ^ ACK sent      seq:37
+13:10:09.305 ^ METRICS  seq:204  state:SPD-5  dist:153m  12.5A  49.99V
+13:10:10.304 ^ METRICS  seq:205  state:SPD-5  dist:154m  12.5A  49.99V
+13:10:11.304 ^ METRICS  seq:206  state:SPD-5  dist:155m  12.5A  49.99V
+13:10:12.304 ^ METRICS  seq:207  state:SPD-5  dist:156m  12.5A  49.99V
+13:10:13.304 ^ METRICS  seq:208  state:SPD-5  dist:157m  12.5A  49.98V
+13:10:14.304 ^ METRICS  seq:209  state:SPD-5  dist:158m  12.5A  49.98V
+13:10:15.303 ^ METRICS  seq:210  state:SPD-5  dist:159m  12.5A  49.98V
+13:10:16.304 ^ METRICS  seq:211  state:SPD-5  dist:160m  12.5A  49.98V
+13:10:17.305 ^ METRICS  seq:212  state:SPD-5  dist:161m  12.5A  49.98V
+13:10:17.941 -----------------------------------------
+13:10:17.942 V CMD RECEIVED  seq:38  state:4 (SPD-4)
+13:10:17.942   RSSI: -11.0 dBm   SNR: 11.0 dB
+13:10:17.943   Total rx: 38  CRC errors: 0  cmd loss: 0%
+13:10:18.082   ^ ACK sent      seq:38
+13:10:18.305 ^ METRICS  seq:213  state:SPD-4  dist:162m  10.0A  49.97V
+13:10:19.305 ^ METRICS  seq:214  state:SPD-4  dist:163m  10.0A  49.97V
+13:10:20.305 ^ METRICS  seq:215  state:SPD-4  dist:164m  10.0A  49.97V
+13:10:20.575 -----------------------------------------
+13:10:20.576 V CMD RECEIVED  seq:39  state:5 (SPD-5)
+13:10:20.576   RSSI: -12.0 dBm   SNR: 10.8 dB
+13:10:20.577   Total rx: 39  CRC errors: 0  cmd loss: 0%
+13:10:20.715   ^ ACK sent      seq:39
+13:10:21.304 ^ METRICS  seq:216  state:SPD-5  dist:165m  12.5A  49.97V
+13:10:21.978 -----------------------------------------
+13:10:21.978 V CMD RECEIVED  seq:40  state:4 (SPD-4)
+13:10:21.979   RSSI: -11.0 dBm   SNR: 11.2 dB
+13:10:21.979   Total rx: 40  CRC errors: 0  cmd loss: 0%
+13:10:22.117   ^ ACK sent      seq:40
+13:10:22.304 ^ METRICS  seq:217  state:SPD-4  dist:166m  10.0A  49.97V
+13:10:23.305 ^ METRICS  seq:218  state:SPD-4  dist:167m  10.0A  49.96V
+13:10:23.436 -----------------------------------------
+13:10:23.437 V CMD RECEIVED  seq:41  state:3 (SPD-3)
+13:10:23.438   RSSI: -11.0 dBm   SNR: 11.0 dB
+13:10:23.438   Total rx: 41  CRC errors: 0  cmd loss: 0%
+13:10:23.575   ^ ACK sent      seq:41
+13:10:24.307 ^ METRICS  seq:219  state:SPD-3  dist:168m  7.5A  49.96V
+13:10:25.305 ^ METRICS  seq:220  state:SPD-3  dist:169m  7.5A  49.96V
+13:10:25.552 -----------------------------------------
+13:10:25.553 V CMD RECEIVED  seq:42  state:2 (SPD-2)
+13:10:25.553   RSSI: -11.0 dBm   SNR: 10.8 dB
+13:10:25.554   Total rx: 42  CRC errors: 0  cmd loss: 0%
+13:10:25.692   ^ ACK sent      seq:42
+13:10:26.305 ^ METRICS  seq:221  state:SPD-2  dist:170m  5.0A  49.96V
+13:10:26.887 -----------------------------------------
+13:10:26.887 V CMD RECEIVED  seq:43  state:1 (SPD-1)
+13:10:26.887   RSSI: -11.0 dBm   SNR: 10.5 dB
+13:10:26.887   Total rx: 43  CRC errors: 0  cmd loss: 0%
+13:10:27.026   ^ ACK sent      seq:43
+13:10:27.304 ^ METRICS  seq:222  state:SPD-1  dist:171m  2.5A  49.96V
+13:10:28.305 ^ METRICS  seq:223  state:SPD-1  dist:172m  2.5A  49.95V
+13:10:29.307 ^ METRICS  seq:224  state:SPD-1  dist:173m  2.5A  49.95V
+13:10:30.305 ^ METRICS  seq:225  state:SPD-1  dist:174m  2.5A  49.95V
+13:10:31.305 ^ METRICS  seq:226  state:SPD-1  dist:175m  2.5A  49.95V
+13:10:32.000 -----------------------------------------
+13:10:32.000 V CMD RECEIVED  seq:44  state:2 (SPD-2)
+13:10:32.000   RSSI: -12.0 dBm   SNR: 10.5 dB
+13:10:32.001   Total rx: 44  CRC errors: 0  cmd loss: 0%
+13:10:32.140   ^ ACK sent      seq:44
+13:10:32.312 ^ METRICS  seq:227  state:SPD-2  dist:176m  5.0A  49.95V
+13:10:33.309 ^ METRICS  seq:228  state:SPD-2  dist:177m  5.0A  49.94V
+13:10:34.310 ^ METRICS  seq:229  state:SPD-2  dist:178m  5.0A  49.94V
+13:10:35.310 ^ METRICS  seq:230  state:SPD-2  dist:179m  5.0A  49.94V
+13:10:35.504 -----------------------------------------
+13:10:35.505 V CMD RECEIVED  seq:45  state:0 (STOP)
+13:10:35.505   RSSI: -15.0 dBm   SNR: 10.8 dB
+13:10:35.506   Total rx: 45  CRC errors: 0  cmd loss: 0%
+13:10:35.645   ^ ACK sent      seq:45
+13:10:36.309 ^ METRICS  seq:231  state:STOP  dist:179m  0.0A  49.94V
+13:10:37.310 ^ METRICS  seq:232  state:STOP  dist:179m  0.0A  49.94V
+13:10:38.310 ^ METRICS  seq:233  state:STOP  dist:179m  0.0A  49.93V
+13:10:38.316 [DISPLAY] full refresh
+13:10:39.309 ^ METRICS  seq:234  state:STOP  dist:179m  0.0A  49.93V
+13:10:40.309 ^ METRICS  seq:235  state:STOP  dist:179m  0.0A  49.93V
+13:10:41.309 ^ METRICS  seq:236  state:STOP  dist:179m  0.0A  49.93V
+13:10:42.309 ^ METRICS  seq:237  state:STOP  dist:179m  0.0A  49.93V
+13:10:43.309 ^ METRICS  seq:238  state:STOP  dist:179m  0.0A  49.92V
+13:10:44.309 ^ METRICS  seq:239  state:STOP  dist:179m  0.0A  49.92V
+13:10:45.309 ^ METRICS  seq:240  state:STOP  dist:179m  0.0A  49.92V
+13:10:46.309 ^ METRICS  seq:241  state:STOP  dist:179m  0.0A  49.92V
+13:10:47.308 ^ METRICS  seq:242  state:STOP  dist:179m  0.0A  49.92V
+13:10:48.309 ^ METRICS  seq:243  state:STOP  dist:179m  0.0A  49.91V
+13:10:49.309 ^ METRICS  seq:244  state:STOP  dist:179m  0.0A  49.91V
+13:10:50.309 ^ METRICS  seq:245  state:STOP  dist:179m  0.0A  49.91V
+13:10:51.309 ^ METRICS  seq:246  state:STOP  dist:179m  0.0A  49.91V
+13:10:52.309 ^ METRICS  seq:247  state:STOP  dist:179m  0.0A  49.91V
+13:10:53.308 ^ METRICS  seq:248  state:STOP  dist:179m  0.0A  49.90V
+13:10:54.309 ^ METRICS  seq:249  state:STOP  dist:179m  0.0A  49.90V
+13:10:55.309 ^ METRICS  seq:250  state:STOP  dist:179m  0.0A  49.90V
+13:10:56.309 ^ METRICS  seq:251  state:STOP  dist:179m  0.0A  49.90V
+13:10:57.309 ^ METRICS  seq:252  state:STOP  dist:179m  0.0A  49.90V
+13:10:58.309 ^ METRICS  seq:253  state:STOP  dist:179m  0.0A  49.89V
+13:10:59.309 ^ METRICS  seq:254  state:STOP  dist:179m  0.0A  49.89V
+13:11:00.309 ^ METRICS  seq:255  state:STOP  dist:179m  0.0A  49.89V
+13:11:01.310 ^ METRICS  seq:0  state:STOP  dist:179m  0.0A  49.89V
+13:11:02.309 ^ METRICS  seq:1  state:STOP  dist:179m  0.0A  49.89V
+13:11:03.311 ^ METRICS  seq:2  state:STOP  dist:179m  0.0A  49.88V
+13:11:04.310 ^ METRICS  seq:3  state:STOP  dist:179m  0.0A  49.88V
+13:11:05.309 ^ METRICS  seq:4  state:STOP  dist:179m  0.0A  49.88V
+13:11:06.309 ^ METRICS  seq:5  state:STOP  dist:179m  0.0A  49.88V
+13:11:07.309 ^ METRICS  seq:6  state:STOP  dist:179m  0.0A  49.88V
+13:11:08.309 ^ METRICS  seq:7  state:STOP  dist:179m  0.0A  49.87V
+13:11:09.310 ^ METRICS  seq:8  state:STOP  dist:179m  0.0A  49.87V
+13:11:10.310 ^ METRICS  seq:9  state:STOP  dist:179m  0.0A  49.87V
+13:11:11.309 ^ METRICS  seq:10  state:STOP  dist:179m  0.0A  49.87V
+13:11:12.310 ^ METRICS  seq:11  state:STOP  dist:179m  0.0A  49.87V
+13:11:13.309 ^ METRICS  seq:12  state:STOP  dist:179m  0.0A  49.86V
+13:11:14.309 ^ METRICS  seq:13  state:STOP  dist:179m  0.0A  49.86V
+13:11:15.310 ^ METRICS  seq:14  state:STOP  dist:179m  0.0A  49.86V
+13:11:16.309 ^ METRICS  seq:15  state:STOP  dist:179m  0.0A  49.86V
+13:11:17.309 ^ METRICS  seq:16  state:STOP  dist:179m  0.0A  49.86V
+13:11:18.309 ^ METRICS  seq:17  state:STOP  dist:179m  0.0A  49.85V
+13:11:19.309 ^ METRICS  seq:18  state:STOP  dist:179m  0.0A  49.85V
+13:11:20.309 ^ METRICS  seq:19  state:STOP  dist:179m  0.0A  49.85V
+13:11:21.309 ^ METRICS  seq:20  state:STOP  dist:179m  0.0A  49.85V
+13:11:22.309 ^ METRICS  seq:21  state:STOP  dist:179m  0.0A  49.85V
+13:11:23.309 ^ METRICS  seq:22  state:STOP  dist:179m  0.0A  49.84V
+13:11:24.309 ^ METRICS  seq:23  state:STOP  dist:179m  0.0A  49.84V
+13:11:25.309 ^ METRICS  seq:24  state:STOP  dist:179m  0.0A  49.84V
+13:11:26.309 ^ METRICS  seq:25  state:STOP  dist:179m  0.0A  49.84V
+13:11:27.309 ^ METRICS  seq:26  state:STOP  dist:179m  0.0A  49.84V
+13:11:28.309 ^ METRICS  seq:27  state:STOP  dist:179m  0.0A  49.83V
+13:11:29.309 ^ METRICS  seq:28  state:STOP  dist:179m  0.0A  49.83V
+13:11:30.309 ^ METRICS  seq:29  state:STOP  dist:179m  0.0A  49.83V
+13:11:31.309 ^ METRICS  seq:30  state:STOP  dist:179m  0.0A  49.83V
+13:11:32.309 ^ METRICS  seq:31  state:STOP  dist:179m  0.0A  49.83V
+13:11:33.309 ^ METRICS  seq:32  state:STOP  dist:179m  0.0A  49.82V
+13:11:34.309 ^ METRICS  seq:33  state:STOP  dist:179m  0.0A  49.82V
+13:11:35.308 ^ METRICS  seq:34  state:STOP  dist:179m  0.0A  49.82V
+13:11:36.309 ^ METRICS  seq:35  state:STOP  dist:179m  0.0A  49.82V
+13:11:37.309 ^ METRICS  seq:36  state:STOP  dist:179m  0.0A  49.82V
+13:11:38.309 ^ METRICS  seq:37  state:STOP  dist:179m  0.0A  49.81V
+13:11:39.308 ^ METRICS  seq:38  state:STOP  dist:179m  0.0A  49.81V
+13:11:40.309 ^ METRICS  seq:39  state:STOP  dist:179m  0.0A  49.81V
+13:11:41.309 ^ METRICS  seq:40  state:STOP  dist:179m  0.0A  49.81V
+13:11:42.310 ^ METRICS  seq:41  state:STOP  dist:179m  0.0A  49.81V
+13:11:43.308 ^ METRICS  seq:42  state:STOP  dist:179m  0.0A  49.80V
+13:11:44.309 ^ METRICS  seq:43  state:STOP  dist:179m  0.0A  49.80V
+13:11:45.309 ^ METRICS  seq:44  state:STOP  dist:179m  0.0A  49.80V
+13:11:46.309 ^ METRICS  seq:45  state:STOP  dist:179m  0.0A  49.80V
+13:11:47.309 ^ METRICS  seq:46  state:STOP  dist:179m  0.0A  49.80V
+13:11:48.309 ^ METRICS  seq:47  state:STOP  dist:179m  0.0A  49.79V
+13:11:49.309 ^ METRICS  seq:48  state:STOP  dist:179m  0.0A  49.79V
+13:11:50.309 ^ METRICS  seq:49  state:STOP  dist:179m  0.0A  49.79V
+13:11:51.308 ^ METRICS  seq:50  state:STOP  dist:179m  0.0A  49.79V

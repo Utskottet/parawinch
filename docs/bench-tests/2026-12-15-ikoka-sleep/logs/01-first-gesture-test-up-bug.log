@@ -1,0 +1,69 @@
+12:02:05 --- opened COM8
+12:02:13 [BAT] 4.02V  85%  charging:0
+12:02:23 [BAT] 4.12V  92%  charging:0
+12:02:33 [BAT] 4.11V  92%  charging:0
+12:02:43 [BAT] 3.73V  60%  charging:0
+12:02:53 [BAT] 3.73V  60%  charging:0
+12:03:03 [BAT] 3.71V  59%  charging:0
+12:03:13 [BAT] 3.73V  60%  charging:0
+12:03:23 [BAT] 4.11V  92%  charging:0
+12:03:33 [BAT] 4.11V  92%  charging:0
+12:03:43 [BAT] 3.74V  61%  charging:0
+12:03:53 [BAT] 3.72V  59%  charging:0
+12:04:03 [BAT] 4.11V  92%  charging:0
+12:04:13 [BAT] 4.11V  92%  charging:0
+12:04:14 [SLEEP] DOWN held 10 s — double-click UP during the alarm to sleep
+12:04:17 [BTN] UP single ignored — sleep confirm window
+12:04:17 [SLEEP] confirm window expired — staying awake
+12:04:17 [BTN] UP #1  0→1
+12:04:17 [CMD] 0→1 seq:1
+12:04:17 [CMD] attempt 1/3
+12:04:17 [CMD] ACK  confirmed:1
+12:04:23 [BAT] 3.72V  59%  charging:0
+12:04:24 [BTN] DN_SINGLE #2  1→0
+12:04:24 [CMD] 1→0 seq:2
+12:04:24 [CMD] attempt 1/3
+12:04:25 [CMD] timeout attempt 1
+12:04:25 [CMD] attempt 2/3
+12:04:25 [CMD] ACK  confirmed:0
+12:04:33 [BAT] 4.12V  92%  charging:0
+12:04:39 [SLEEP] DOWN held 10 s — double-click UP during the alarm to sleep
+12:04:41 [SLEEP] confirm window expired — staying awake
+12:04:43 [BAT] 4.12V  92%  charging:0
+12:04:53 [BAT] 3.72V  59%  charging:0
+12:04:54 [SLEEP] DOWN held 10 s — double-click UP during the alarm to sleep
+12:04:55 [SLEEP] confirmed by UP double-click
+12:04:55 [SLEEP] Entering System OFF — 1113 ms idle
+12:04:56 --- port closed (SerialException)
+12:05:28 --- opened COM8
+12:05:33 === Ikoka Nano Winch Remote (XIAO nRF52840 Plus + E22-900M30S) ikoka-0.2 ===
+12:05:33 [BOOT] reason 2 (RESETREAS 0x00010000)
+12:05:33 [BLE] Advertising as 'Winch'
+12:05:33 [LoRa] initialising...
+12:05:33 [LoRa] begin() took 36 ms, code 0
+12:05:33 [LoRa] ready  868.1 MHz  SF9  BW125  CR4/6  22dBm
+12:05:33 UP: increment state  |  DN single: decrement  |  DN double: emergency→0
+12:05:33 Sleep: at state 0 hold DN 10 s, then double-click UP during the alarm  |  Wake: hold DN 5 s
+12:05:34 [BTN] armed
+12:05:37 [BAT] 4.04V  86%  charging:0
+12:05:39 [BTN] UP #1  0→1
+12:05:39 [CMD] 0→1 seq:1
+12:05:39 [CMD] attempt 1/3
+12:05:40 [CMD] timeout attempt 1
+12:05:40 [CMD] attempt 2/3
+12:05:40 [CMD] ACK  confirmed:1
+12:05:44 [BTN] DN_SINGLE #2  1→0
+12:05:44 [CMD] 1→0 seq:2
+12:05:44 [CMD] attempt 1/3
+12:05:44 [CMD] ACK  confirmed:0
+12:05:44 [BTN] DN_SINGLE #3  at ZERO
+12:05:44 [CMD] 0→0 seq:3
+12:05:44 [CMD] attempt 1/3
+12:05:45 [CMD] timeout attempt 1
+12:05:45 [CMD] attempt 2/3
+12:05:45 [CMD] ACK  confirmed:0
+12:05:47 [BAT] 3.71V  59%  charging:0
+12:05:57 [BAT] 4.12V  92%  charging:0
+12:06:07 [BAT] 4.09V  91%  charging:0
+12:06:17 [BAT] 3.74V  61%  charging:0
+12:06:27 [BAT] 4.11V  92%  charging:0

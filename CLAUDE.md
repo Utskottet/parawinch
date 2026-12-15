@@ -101,7 +101,7 @@ parawinch/
 │   │   └── hardware/  KiCad project, enclosure, JLCPCB files
 │   └── towmonitor/    Research
 ├── archive/           Old ItsyBitsy firmware
-├── docs/              Specs, lisp, calibration, flight logs, range-tests/
+├── docs/              Specs, lisp, calibration, flight logs, range-tests/, bench-tests/
 ├── index.html         Phone web app (GitHub Pages)
 └── CLAUDE.md          This file
 ```
@@ -131,8 +131,13 @@ notes from today's two-serial sim test (12/12 ACKed; ACK timeout 200 ms is tight
 **Test tooling:** log remote + LilyGo sim together, each port picked by USB VID
 (remote `2886`, sim `303A`; DTR on, RTS low for the sim) → one PC clock across both.
 
-**Open:** phone test of app v2.12; confirm window 2 s vs 3 s (user hit it 1 of 3 tries);
-remote IDs / active-remote switching after the watchdog.
+**App v2.12 is live** on `main` (`e4e2add`, cherry-picked alone; firmware stays on the
+branch). Phone test passed: "Remote asleep", reconnect, "boot: wake button", countdown.
+Bench report + logs: `docs/bench-tests/2026-12-15-ikoka-sleep/README.md`.
+
+**Open:** confirm window 2 s vs 3 s (user hit it 1 of 3 tries); sleep current and
+battery-only test with the new gestures; remote IDs / active-remote switching after
+the watchdog.
 
 ---
 
