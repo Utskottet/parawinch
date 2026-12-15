@@ -43,9 +43,28 @@ uint8_t confirmedState = 0;
 volatile bool metricsDirty = false;
 uint32_t buttonEventCounter = 0;
 
+#define IKOKA_FW_VERSION "ikoka-0.2"
+
 // ─── Deep sleep ───────────────────────────────────────────────────────────────
-static const uint32_t SLEEP_TIMEOUT_MS = 30UL * 60UL * 1000UL;  // 30 minutes
+// Sleep:  at state 0, hold DOWN 10 s -> constant alarm for SLEEP_CONFIRM_WINDOW_MS
+//         -> double-click UP during it -> sleep. Otherwise nothing happens.
+// Wake:   hold DOWN 5 s -> welcome jingle -> normal operation.
+// Auto:   30 min without a button press or phone activity, at state 0.
+// State handling is untouched: away from state 0 DOWN behaves exactly as before.
+static const uint32_t SLEEP_TIMEOUT_MS        = 30UL * 60UL * 1000UL;  // 30 minutes
+static const uint32_t SLEEP_HOLD_MS           = 10000;  // hold DOWN this long ...
+static const uint32_t SLEEP_CONFIRM_WINDOW_MS = 2000;   // ... then double-click UP within this
+static const uint32_t WAKE_HOLD_MS            = 5000;   // hold DOWN this long to wake
 static uint32_t lastActivityTime       = 0;
+
+// Manual sleep gesture state
+static bool     sleepConfirmActive = false;
+static uint32_t sleepConfirmStart  = 0;
+static const uint32_t UP_LOCKOUT_MS = 1500;  // UP released this long before it counts again
+static bool     upLockoutActive    = false;
+static uint32_t upLockoutUntil     = 0;
+
+static uint8_t  bootReason = BOOT_POWER_ON;
 
 // Elapsed time since t, from a fresh millis() read. A button handler earlier in
 // the same loop() iteration can set lastActivityTime a tick after loop()'s cached
@@ -59,9 +78,75 @@ uint32_t elapsedSince(uint32_t t) {
   return d > 0 ? (uint32_t)d : 0;
 }
 
+// Only at state 0, and only once the winch has ACKed it (a failed command
+// leaves confirmedState at the old value, so an un-ACKed DOWN-to-0 keeps the
+// remote awake).
+bool atStateZero() {
+  return desiredState == 0 && confirmedState == 0;
+}
+
+static uint8_t decodeBootReason(uint32_t r) {
+  if (r & POWER_RESETREAS_LOCKUP_Msk)   return BOOT_LOCKUP;
+  if (r & POWER_RESETREAS_DOG_Msk)      return BOOT_WATCHDOG;
+  if (r & POWER_RESETREAS_SREQ_Msk)     return BOOT_SOFT_RESET;
+  if (r & POWER_RESETREAS_RESETPIN_Msk) return BOOT_RESET_PIN;
+  if (r & POWER_RESETREAS_OFF_Msk)      return BOOT_WAKE;
+  if (r & POWER_RESETREAS_VBUS_Msk)     return BOOT_USB_PLUG;
+  return BOOT_POWER_ON;
+}
+
+// System OFF with only DOWN armed as wake source; UP does nothing while asleep.
+// sd_power_system_off() needs the SoftDevice; the wake gate runs before
+// Bluefruit.begin(), so it uses the register write instead.
+[[noreturn]] static void powerOff() {
+  nrf_gpio_cfg_sense_input(g_ADigitalPinMap[BTN_DN_PIN], NRF_GPIO_PIN_PULLUP, NRF_GPIO_PIN_SENSE_LOW);
+  uint8_t sdEnabled = 0;
+  sd_softdevice_is_enabled(&sdEnabled);
+  if (sdEnabled) sd_power_system_off();   // POWER is SoftDevice-protected: no register write here
+  else           NRF_POWER->SYSTEMOFF = 1;
+  while (true) { __WFE(); }
+}
+
+// Woken from System OFF (DOWN press or USB plugged in): stay up only if DOWN
+// is held for WAKE_HOLD_MS. Released early -> silently back to System OFF,
+// with the E22 boost never enabled (RST/boost-EN is at its reset default:
+// input, 300k pulldown). Cold boots (power-on, reset button, upload) are not
+// gated. The welcome jingle plays here, at the 5 s mark, while DOWN is still
+// held -- that is the cue to let go.
+static void wakeHoldGate() {
+  if (bootReason != BOOT_WAKE && bootReason != BOOT_USB_PLUG) return;
+
+  pinMode(BTN_DN_PIN, INPUT_PULLUP);
+  buzzer.begin();
+
+  uint32_t start      = millis();
+  uint32_t releasedAt = 0;     // 0 = currently held
+  while (millis() - start < WAKE_HOLD_MS) {
+    if (digitalRead(BTN_DN_PIN) == LOW) {
+      releasedAt = 0;
+    } else if (releasedAt == 0) {
+      releasedAt = millis() | 1;
+    } else if (millis() - releasedAt >= 50) {   // released for real, not a bounce
+      powerOff();
+    }
+    delay(1);
+  }
+
+  buzzer.playWake();
+  while (buzzer.isPlaying()) { buzzer.update(); delay(1); }
+}
+
 void enterDeepSleep() {
   DBGF("[SLEEP] Entering System OFF — %lu ms idle", millis() - lastActivityTime);
   Serial.flush();
+  sleepConfirmActive = false;
+
+  // Tell the phone first, while the link is still up, so it shows "asleep"
+  // rather than a dropped connection. Sent twice in case one notify is lost.
+  bleInterface.setSleepMins(SLEEP_MINS_GOING_TO_SLEEP);
+  bleInterface.sendTelemetry();
+  delay(30);
+  bleInterface.sendTelemetry();
 
   // Play obnoxious sleep alarm and block until it finishes
   buzzer.playSleep();
@@ -80,12 +165,16 @@ void enterDeepSleep() {
   // a full reset through setup(), which brings the rail back up.
   digitalWrite(LORA_RST_PIN, LOW);
 
-  // Configure both buttons as wake sources (active LOW, pullup already on)
-  nrf_gpio_cfg_sense_input(g_ADigitalPinMap[BTN_UP_PIN], NRF_GPIO_PIN_PULLUP, NRF_GPIO_PIN_SENSE_LOW);
-  nrf_gpio_cfg_sense_input(g_ADigitalPinMap[BTN_DN_PIN], NRF_GPIO_PIN_PULLUP, NRF_GPIO_PIN_SENSE_LOW);
+  bleInterface.disconnectAndStopAdvertising();
+  delay(100);
+
+  // DOWN is the wake source and SENSE is level-triggered: arming it while DOWN
+  // is still down would wake the remote straight back up.
+  uint32_t t = millis();
+  while (digitalRead(BTN_DN_PIN) == LOW && millis() - t < 3000) delay(5);
 
   // Enter System OFF — never returns; wake = full reset via setup()
-  sd_power_system_off();
+  powerOff();
 }
 
 // ─── DOWN button state ────────────────────────────────────────────────────────
@@ -271,6 +360,14 @@ bool sendCmd(uint8_t st) {
 
 // ─── UP button handler ────────────────────────────────────────────────────────
 void onUpClick(Button2& b) {
+  // Inside the sleep confirm window UP is reserved for the confirm double-click
+  // and must never change state.
+  // The same holds for a click that started in the window but is reported after
+  // it (Button2 reports 300 ms after release): see upLockoutUntil in loop().
+  if (sleepConfirmActive || upLockoutActive) {
+    DBG("[BTN] UP single ignored — sleep confirm window");
+    return;
+  }
   lastActivityTime = millis();
   buttonEventCounter++;
   buzzer.playButtonPress();
@@ -281,6 +378,19 @@ void onUpClick(Button2& b) {
   } else {
     DBGF("[BTN] UP #%lu  at MAX", buttonEventCounter);
   }
+}
+
+// UP double-click: only meaningful as the sleep confirmation. Outside the
+// confirm window it does nothing, exactly as before (Button2 never reports a
+// double as a single click).
+void onUpDoubleClick(Button2& b) {
+  if (!sleepConfirmActive) return;
+  // Button2 reports the double one doubleclick-time after the second release,
+  // so allow that much past the end of the alarm.
+  if (millis() - sleepConfirmStart > SLEEP_CONFIRM_WINDOW_MS + BTN_DOUBLECLICK_MS) return;
+  if (!atStateZero()) { sleepConfirmActive = false; buzzer.cancel(); return; }
+  DBG("[SLEEP] confirmed by UP double-click");
+  enterDeepSleep();
 }
 
 // ─── DOWN button handler (same reliable logic as T3) ─────────────────────────
@@ -328,6 +438,19 @@ void processDownButton() {
     }
   }
 
+  // Long hold at state 0 -> manual sleep gesture. Marking the press consumed
+  // means its release is not counted as a click. Away from state 0 this never
+  // triggers and DOWN behaves exactly as before.
+  if (downBtn.isPressed && !downBtn.pressConsumed && atStateZero() &&
+      (now - downBtn.pressStartTime) >= SLEEP_HOLD_MS) {
+    downBtn.pressConsumed = true;
+    lastActivityTime = millis();
+    DBG("[SLEEP] DOWN held 10 s — double-click UP during the alarm to sleep");
+    sleepConfirmActive = true;
+    sleepConfirmStart  = millis();
+    buzzer.playSleepConfirm(SLEEP_CONFIRM_WINDOW_MS);
+  }
+
   // Single-click: process after double-click window expires
   if (downBtn.clickCount == 1 && (now - downBtn.lastClickTime) > DOUBLE_CLICK_WINDOW) {
     lastActivityTime = millis();
@@ -348,9 +471,15 @@ void processDownButton() {
 
 // ─── setup() ─────────────────────────────────────────────────────────────────
 void setup() {
+  // RESETREAS is captured and cleared by the core before setup() (wiring.c).
+  // The wake gate goes first: an accidental wake must cost as little as possible.
+  bootReason = decodeBootReason(readResetReason());
+  wakeHoldGate();
+
   Serial.begin(115200);
   delay(200);
-  DBG("=== Ikoka Nano Winch Remote (XIAO nRF52840 Plus + E22-900M30S) ===");
+  DBG("=== Ikoka Nano Winch Remote (XIAO nRF52840 Plus + E22-900M30S) " IKOKA_FW_VERSION " ===");
+  DBGF("[BOOT] reason %u (RESETREAS 0x%08lX)", bootReason, readResetReason());
 
   // Battery divider enable (active LOW), charge current and sense
   pinMode(VBAT_ENABLE_PIN, OUTPUT);
@@ -366,6 +495,7 @@ void setup() {
   downBtn.lastStableState = downBtn.lastRawState;
   downBtn.lastChangeTime  = millis();
   btnUp.setClickHandler(onUpClick);
+  btnUp.setDoubleClickHandler(onUpDoubleClick);
 
   // Buzzer
   buzzer.begin();
@@ -373,6 +503,7 @@ void setup() {
   // BLE
   bleInterface.begin();
   bleInterface.setState(confirmedState);
+  bleInterface.setBootReason(bootReason);
 
   // E22 power-up. The module's 5 V boost is enabled by the reset line, so reset
   // has to be released and the rail allowed to settle before the first SPI
@@ -418,9 +549,11 @@ void setup() {
     DBGF("[LoRa] init failed (code %d) — buttons/BLE still work", loraErr);
   }
   DBG("UP: increment state  |  DN single: decrement  |  DN double: emergency→0");
+  DBG("Sleep: at state 0 hold DN 10 s, then double-click UP during the alarm  |  Wake: hold DN 5 s");
 
   lastActivityTime = millis();
-  buzzer.playWake();
+  // A wake already played the welcome jingle in wakeHoldGate()
+  if (bootReason != BOOT_WAKE && bootReason != BOOT_USB_PLUG) buzzer.playWake();
 }
 
 // ─── loop() ──────────────────────────────────────────────────────────────────
@@ -428,9 +561,47 @@ void loop() {
   uint32_t now = millis();
 
   buzzer.setStateIndicator(confirmedState);
-  btnUp.loop();
-  processDownButton();
+
+  // Buttons stay ignored after boot until both have been released for 100 ms,
+  // so the UP hold that woke the remote can never be read as a command. Both
+  // handlers are then re-initialised from the released state.
+  static bool     buttonsArmed    = false;
+  static uint32_t bothReleasedAt  = 0;
+  if (!buttonsArmed) {
+    if (digitalRead(BTN_UP_PIN) == HIGH && digitalRead(BTN_DN_PIN) == HIGH) {
+      if (bothReleasedAt == 0) bothReleasedAt = now | 1;
+      else if (now - bothReleasedAt >= 100) {
+        btnUp.begin(BTN_UP_PIN);
+        downBtn = {true, true, now, 0, 0, 0, false, false};
+        buttonsArmed = true;
+        DBG("[BTN] armed");
+      }
+    } else {
+      bothReleasedAt = 0;
+    }
+  } else {
+    btnUp.loop();
+    processDownButton();
+  }
   buzzer.update();
+
+  // Sleep confirm window over (alarm finished plus Button2's report delay)
+  if (sleepConfirmActive &&
+      millis() - sleepConfirmStart > SLEEP_CONFIRM_WINDOW_MS + BTN_DOUBLECLICK_MS + 50) {
+    sleepConfirmActive = false;
+    upLockoutActive    = true;
+    upLockoutUntil     = millis() + UP_LOCKOUT_MS;
+    DBG("[SLEEP] confirm window expired — staying awake");
+  }
+  // After the window, UP stays dead until it has been released for
+  // UP_LOCKOUT_MS, so a late or slow confirm attempt can never raise the state.
+  if (upLockoutActive) {
+    if (digitalRead(BTN_UP_PIN) == LOW) upLockoutUntil = millis() + UP_LOCKOUT_MS;
+    else if ((int32_t)(millis() - upLockoutUntil) >= 0) upLockoutActive = false;
+  }
+
+  // Phone connected or wrote something -> counts as activity
+  if (bleInterface.takeActivity()) lastActivityTime = millis();
 
   // LoRa receive (metrics from winch, idle mode)
   if (radioIRQ) {
@@ -475,21 +646,28 @@ void loop() {
     lastBatUpdate = now;
   }
 
-  // Heartbeat BLE send every 2 s (keeps screen live when no LoRa traffic)
+  // Idle timer only runs at state 0
+  if (!atStateZero()) lastActivityTime = millis();
+
+  // elapsedSince() guarantees a button press this same iteration can never look
+  // like idle time, no matter how the millis() reads happen to line up.
+  uint32_t idle      = elapsedSince(lastActivityTime);
+  uint32_t remaining = (idle >= SLEEP_TIMEOUT_MS) ? 0 : SLEEP_TIMEOUT_MS - idle;
+
+  // Heartbeat BLE send every 2 s (keeps screen live when no LoRa traffic).
+  // Countdown rounds up; the last minute is sent in seconds (0x80 | s).
   static uint32_t lastHeartbeat = 0;
   if (now - lastHeartbeat >= 2000) {
-    uint32_t elapsed  = elapsedSince(lastActivityTime);
-    uint8_t  minsLeft = (elapsed >= SLEEP_TIMEOUT_MS) ? 0
-                      : (uint8_t)((SLEEP_TIMEOUT_MS - elapsed) / 60000UL);
-    bleInterface.setSleepMins(minsLeft);
+    uint8_t sleepByte;
+    if (remaining > 60000UL) sleepByte = (uint8_t)((remaining + 59999UL) / 60000UL);
+    else                     sleepByte = SLEEP_MINS_SECONDS_FLAG | (uint8_t)((remaining + 999UL) / 1000UL);
+    bleInterface.setSleepMins(sleepByte);
     bleInterface.sendTelemetry();
     lastHeartbeat = now;
   }
 
-  // Deep sleep after 30 min of inactivity — only when state is 0.
-  // elapsedSince() guarantees a button press this same iteration can never look
-  // like idle time, no matter how the millis() reads happen to line up.
-  if (desiredState == 0 && elapsedSince(lastActivityTime) >= SLEEP_TIMEOUT_MS) {
+  // Auto deep sleep after 30 min idle at state 0
+  if (atStateZero() && remaining == 0) {
     enterDeepSleep();
   }
 }

@@ -17,6 +17,7 @@ enum BuzzerState {
   BUZZER_PATTERN_TO_0,
   BUZZER_SLEEP,
   BUZZER_WAKE,
+  BUZZER_SLEEP_CONFIRM,
   BUZZER_ENDING
 };
 
@@ -31,7 +32,9 @@ public:
   void playJumpToOne();
   void playJumpToZero();
   void playSleep();   // obnoxious alarm — device going to sleep
-  void playWake();    // rising chime — device woke from sleep
+  void playWake();    // welcome rhythm da-da-da-DAA — device is on
+  void playSleepConfirm(uint16_t durationMs);  // constant harsh alarm: "confirm sleep?"
+  void cancel();      // stop whatever one-shot is playing
   void setStateIndicator(uint8_t state);
 
   // Call regularly in main loop

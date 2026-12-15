@@ -8,9 +8,12 @@
  * antiphase (6.6 Vpp across the piezo instead of 3.3 Vpp), audibly louder on
  * the bench. tone() is not used.
  *
- * Frequencies are the T3 patterns shifted down 300 Hz so the state-4 tone and
- * the button beep sit on the measured J4 piezo resonance, 2900 Hz (2026-12-13
- * sweep, differential drive; a weaker second peak sits near 4000 Hz).
+ * The J4 piezo resonates at 2900 Hz (2026-12-13 sweep, differential drive; a
+ * weaker second peak sits near 4000 Hz) and is clearly quieter away from it.
+ * The state tones 1-6 are therefore compressed into 2800-3400 Hz, 120 Hz apart
+ * (2026-12-15: the old 2100-2700 Hz for states 1-3 were too quiet). The state
+ * is still told by the beep count; the pitch step is a secondary cue. The
+ * button beep stays on the resonance.
  */
 
 #include "buzzer.h"
@@ -19,13 +22,13 @@
 BuzzerController buzzer;
 
 const uint16_t BuzzerController::stateBaseFrequency[7] = {
-  1700,  // State 0
-  2100,  // State 1
-  2400,  // State 2
-  2700,  // State 3
-  2900,  // State 4 (resonant)
-  3100,  // State 5
-  3300   // State 6
+  1700,  // State 0 (only the end point of the sweep back to 0)
+  2800,  // State 1
+  2920,  // State 2 (2900 resonance)
+  3040,  // State 3
+  3160,  // State 4
+  3280,  // State 5
+  3400   // State 6
 };
 
 const uint16_t BUTTON_BEEP_FREQ     = 2900;
@@ -148,7 +151,7 @@ void BuzzerController::playJumpToOne() {
   buzzerState   = BUZZER_PATTERN_TO_1;
   patternStep   = 0;
   patternStepTime = millis();
-  startTone(2700);
+  startTone(stateBaseFrequency[1]);   // same tone as the state-1 beep
 }
 
 void BuzzerController::playJumpToZero() {
@@ -167,11 +170,26 @@ void BuzzerController::playSleep() {
 }
 
 void BuzzerController::playWake() {
-  // Rising chime: 900 → 1700 → 3200 Hz
+  // Welcome rhythm: three short 2100 Hz beats, then a long 2900 Hz (resonant)
   buzzerState     = BUZZER_WAKE;
   patternStep     = 0;
   patternStepTime = millis();
-  startTone(900);
+  startTone(2100);
+}
+
+void BuzzerController::playSleepConfirm(uint16_t durationMs) {
+  // Constant harsh warble, no gaps, used for nothing else: the sleep gesture's
+  // confirm window. 2900 Hz is the piezo resonance, so this is as loud as it gets.
+  buzzerState     = BUZZER_SLEEP_CONFIRM;
+  patternStep     = 0;
+  patternStepTime = millis();
+  buzzerEndTime   = patternStepTime + durationMs;
+  startTone(2900);
+}
+
+void BuzzerController::cancel() {
+  stopTone();
+  buzzerState = BUZZER_IDLE;
 }
 
 void BuzzerController::setStateIndicator(uint8_t state) {
@@ -247,7 +265,7 @@ void BuzzerController::update() {
     case BUZZER_PATTERN_TO_1:
       switch (patternStep) {
         case 0: if (now >= patternStepTime + 50) { startTone(900); patternStep++; patternStepTime = now; } break;
-        case 1: if (now >= patternStepTime + 50) { startTone(2700); patternStep++; patternStepTime = now; } break;
+        case 1: if (now >= patternStepTime + 50) { startTone(stateBaseFrequency[1]); patternStep++; patternStepTime = now; } break;
         case 2: if (now >= patternStepTime + 50) { startTone(900); patternStep++; patternStepTime = now; } break;
         case 3: if (now >= patternStepTime + 80) { buzzerState = BUZZER_ENDING; buzzerEndTime = now + TONE_END_DELAY; } break;
       }
@@ -283,13 +301,29 @@ void BuzzerController::update() {
       break;
 
     case BUZZER_WAKE:
-      // Rising chime: 900 → gap → 1700 → gap → 3200 Hz
+      // da-da-da-DAA: 2100 Hz 80 ms on / 70 ms off x3, then 2900 Hz 300 ms
       switch (patternStep) {
-        case 0: if (now >= patternStepTime + 70)  { stopTone();      patternStep++; patternStepTime = now; } break;
-        case 1: if (now >= patternStepTime + 25)  { startTone(1700); patternStep++; patternStepTime = now; } break;
-        case 2: if (now >= patternStepTime + 70)  { stopTone();      patternStep++; patternStepTime = now; } break;
-        case 3: if (now >= patternStepTime + 25)  { startTone(3200); patternStep++; patternStepTime = now; } break;
-        case 4: if (now >= patternStepTime + 130) { buzzerState = BUZZER_ENDING; buzzerEndTime = now + TONE_END_DELAY; } break;
+        case 0: case 2: case 4:
+          if (now >= patternStepTime + 80) { stopTone(); patternStep++; patternStepTime = now; }
+          break;
+        case 1: case 3:
+          if (now >= patternStepTime + 70) { startTone(2100); patternStep++; patternStepTime = now; }
+          break;
+        case 5:
+          if (now >= patternStepTime + 70) { startTone(2900); patternStep++; patternStepTime = now; }
+          break;
+        case 6:
+          if (now >= patternStepTime + 300) { buzzerState = BUZZER_ENDING; buzzerEndTime = now + TONE_END_DELAY; }
+          break;
+      }
+      break;
+
+    case BUZZER_SLEEP_CONFIRM:
+      if (now >= buzzerEndTime) { stopTone(); buzzerState = BUZZER_IDLE; break; }
+      if (now >= patternStepTime + 60) {
+        patternStepTime = now;
+        patternStep ^= 1;
+        startTone(patternStep ? 2000 : 2900);
       }
       break;
 

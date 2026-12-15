@@ -24,9 +24,23 @@ bool bleHasPendingConfig(ConfigPacket& out) {
   return true;
 }
 
+// ─── Phone activity (connect or any write) — resets the remote's sleep timer ─
+static volatile bool _bleActivity = false;
+
+static void connectCallback(uint16_t /*conn_hdl*/) {
+  _bleActivity = true;
+}
+
+bool BLEInterface::takeActivity() {
+  if (!_bleActivity) return false;
+  _bleActivity = false;
+  return true;
+}
+
 // ─── RX callback (commands arriving from web app) ────────────────────────────
 static void rxWriteCallback(uint16_t conn_hdl, BLECharacteristic* chr,
                              uint8_t* data, uint16_t len) {
+  _bleActivity = true;
   Serial.print("[BLE] RX: ");
   for (uint16_t i = 0; i < len; i++) Serial.printf("%02X ", data[i]);
   Serial.println();
@@ -44,6 +58,7 @@ void BLEInterface::begin() {
   Bluefruit.begin();
   Bluefruit.setName(BLE_DEVICE_NAME);
   Bluefruit.setTxPower(4);
+  Bluefruit.Periph.setConnectCallback(connectCallback);
 
   _winchService.begin();
 
@@ -104,6 +119,15 @@ void BLEInterface::setRemoteCharging(bool c)       { _charging  = c; }
 void BLEInterface::setSleepMins(uint8_t mins)      { _sleepMins = mins; }
 void BLEInterface::setScaledAmps(uint16_t v)       { _scaledAmps_x10 = v; }
 void BLEInterface::setBaseAmps(const uint8_t a[6]) { memcpy(_baseAmps, a, 6); }
+void BLEInterface::setBootReason(uint8_t r)        { _bootReason = r; }
+
+// Clean hand-off before System OFF: the phone sees a real disconnect right after
+// the 0xFF sleep flag instead of a supervision timeout, and nothing re-advertises.
+void BLEInterface::disconnectAndStopAdvertising() {
+  Bluefruit.Advertising.restartOnDisconnect(false);
+  Bluefruit.Advertising.stop();
+  if (Bluefruit.connected()) Bluefruit.disconnect(Bluefruit.connHandle());
+}
 
 // ─── sendTelemetry() ─────────────────────────────────────────────────────────
 bool BLEInterface::sendTelemetry() {
@@ -119,8 +143,8 @@ bool BLEInterface::sendTelemetry() {
   pkt[6]  = _temp;
   pkt[7]  = (uint8_t)_rssi;
   pkt[8]  = _ampSlot;
-  pkt[19] = _baseAmps[_ampSlot];
-  _ampSlot = (_ampSlot + 1) % 6;
+  pkt[19] = (_ampSlot < 6) ? _baseAmps[_ampSlot] : _bootReason;
+  _ampSlot = (_ampSlot + 1) % 7;
   pkt[9]  = _lostPct;
   pkt[10] = _winchBat;
   pkt[11] = _remoteBat;
@@ -131,7 +155,6 @@ bool BLEInterface::sendTelemetry() {
   pkt[16] = _sleepMins;
   pkt[17] = (_scaledAmps_x10 >> 8) & 0xFF;
   pkt[18] = _scaledAmps_x10 & 0xFF;
-  // pkt[19] = 0
 
   _txChar.notify(pkt, 20);
   return true;
