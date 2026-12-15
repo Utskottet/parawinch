@@ -135,9 +135,28 @@ notes from today's two-serial sim test (12/12 ACKed; ACK timeout 200 ms is tight
 branch). Phone test passed: "Remote asleep", reconnect, "boot: wake button", countdown.
 Bench report + logs: `docs/bench-tests/2026-12-15-ikoka-sleep/README.md`.
 
-**Open:** confirm window 2 s vs 3 s (user hit it 1 of 3 tries); sleep current and
-battery-only test with the new gestures; remote IDs / active-remote switching after
-the watchdog.
+**Later the same day:**
+- **App v2.13** live on `main` (`5fba105`): **Docs** tab (remote manual: buttons, sounds,
+  sleep/wake, auto sleep, status indicators) and Battery card moved above Ctrl Temp.
+  Add new manual chapters there.
+- **Blue LED fix** (`62aa7be`, verified by eye): Bluefruit's connection LED stayed lit
+  through System OFF (pin states are retained). Now `autoConnLed(false)` + LED pins floated
+  before sleep. The old remote probably has the same bug (not checked, not reflashed).
+- **Flashing hazard:** with the remote asleep, `pio` auto-detected the LilyGo sim (COM10) and
+  sent the nRF upload there. Always `--upload-port` chosen by USB VID (Ikoka `2886`, sim
+  `303A`). The sim needed a power cycle — check it boots and prints normally.
+
+**Overnight test running:** Ikoka asleep on battery from **76 %** (2026-12-15 evening).
+Next session: wake (hold DOWN 5 s), read % on battery (not USB — readings jump on USB),
+expect ≈ unchanged and "boot: wake button". A clear drop → measure sleep current.
+
+**Open:** overnight result; confirm window 2 s vs 3 s (user hit it 1 of 3 tries); sleep
+current; sim health check; remote ID design — two questions to the user: bind the active ID
+to the remote's chip serial (prevents two remotes with the same ID), and is there ever more
+than one winch at a site. Proposed ID design: ID 1–5 set from the phone (state 0 only), BLE
+name `Winch-N`, active ID chosen only on the M5Stack, app remembers its own remote and shows
+ACTIVE/STANDBY, config accepted only from the active remote, old remote as "legacy".
+Do it together with the watchdog (same packets).
 
 ---
 

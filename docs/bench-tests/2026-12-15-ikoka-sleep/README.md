@@ -56,7 +56,8 @@ v2.12 from GitHub Pages (`main`, `e4e2add`).
   first test.
 - Sleep current in System OFF not measured.
 - Battery operation (no USB) not tested with the new gestures — left asleep on
-  battery overnight after the LED fix; check it wakes and the charge held.
+  battery overnight after the LED fix, **starting at 76 %**; check it wakes
+  ("boot: wake button") and read the % on battery, not USB.
 
 ## Files
 
