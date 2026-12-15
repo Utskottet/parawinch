@@ -93,11 +93,15 @@ Must use `setFixedLen(20)`. 26-byte packets exceed default ATT MTU and cause dat
 ```
 parawinch/
 ├── winch/src/         M5Stack ESP32 winch controller
-├── remote/src/        XIAO nRF52840 remote (BLE + LoRa)
-├── ikoka-remote/src/  Fork Ikoka Nano remote (XIAO Plus + E22-900M30S)
+├── remote/src/        XIAO nRF52840 remote (BLE + LoRa) — the standard remote
 ├── sim/src/           XIAO winch simulator
+├── experiments/
+│   ├── ikoka-nano/    Fork Ikoka Nano remote (XIAO Plus + E22-900M30S), under test
+│   │   ├── firmware/  PlatformIO project (envs: ikoka, selftest)
+│   │   └── hardware/  KiCad project, enclosure, JLCPCB files
+│   └── towmonitor/    Research
 ├── archive/           Old ItsyBitsy firmware
-├── docs/              Specs, lisp, calibration, flight logs
+├── docs/              Specs, lisp, calibration, flight logs, range-tests/
 ├── index.html         Phone web app (GitHub Pages)
 └── CLAUDE.md          This file
 ```
@@ -111,6 +115,13 @@ local copy below was older and had wrong pins; it is kept untracked as
 `ikoka-remote.old-0904/` (plus `ikoka-remote.zip`, same content) — delete when sure.
 Branch not merged to `main` yet.
 
+**Layout (moved 2026-12-15):** the Ikoka stays an experiment until it replaces
+`remote/`. Firmware `ikoka-remote/` → `experiments/ikoka-nano/firmware/`, hardware
+`experiments/Fork Ikoka Nano/` → `experiments/ikoka-nano/hardware/` (submodule
+`symbols/OPL_Kicad_Library` re-registered there; not checked out locally).
+Paths in the 09-04 section below are pre-move.
+Build: `cd experiments/ikoka-nano/firmware && ~/.platformio/penv/Scripts/pio.exe run -e ikoka --target upload`
+
 **Corrections to the 2026-09-04 section below:**
 - **RXEN is D7, not D5** — confirmed in the KiCad PCB (`U1` pad 8 → `SX126X_RXEN`).
   D5 "worked" only because DIO2 also switches the E22.
@@ -123,7 +134,7 @@ Branch not merged to `main` yet.
   beep on 2900 Hz. `tone()` no longer used by the firmware (selftest still uses it).
 - `main.cpp` sleep path calls `buzzer.stopTone()` (was `noTone()`).
 
-**Second board verified** (see `ikoka-remote/README.md`): boost 5.2 V before
+**Second board verified** (see `experiments/ikoka-nano/firmware/README.md`): boost 5.2 V before
 fitting E22, E22 `begin()` first try, SPI/TCXO clean, buttons, buzzer, LoRa ACKs.
 Boost is fed from VBUS via D1 on USB, VBAT via Q1 on battery.
 

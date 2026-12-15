@@ -1,6 +1,6 @@
 # ikoka-remote — remote firmware for the Fork Ikoka Nano PCB
 
-Port of [`../remote`](../remote) (XIAO nRF52840 + Wio SX1262) to the Fork Ikoka
+Port of [`../../../remote`](../../../remote) (XIAO nRF52840 + Wio SX1262) to the Fork Ikoka
 Nano board: **Seeed XIAO nRF52840 Plus + EBYTE E22-900M30S**.
 
 The protocol, state machine, button semantics, buzzer patterns, BLE layout and
@@ -61,7 +61,7 @@ drives its own transmit enable and there is no MCU pin for it.
 > Re-check with the `selftest` build: `1` grounds BSP 36 (sounds), `2` grounds
 > BSP 38 (silent), `b` scans every pad for button presses.
 
-## Differences from `../remote`
+## Differences from `../../../remote`
 
 Apart from the items below, `main.cpp`, `buzzer.cpp`, `ble_interface.*` and
 `lorastruct.h` match the Wio build.
@@ -153,7 +153,7 @@ power: the sim transmits telemetry every second (~200 ms airtime at SF9) and
 cannot hear pings while it does. That is the sim's duty cycle, not the board.
 
 Antenna choice and range comparison against the Wio remote:
-[`../docs/range-tests/2026-12-13/README.md`](../docs/range-tests/2026-12-13/README.md)
+[`../../../docs/range-tests/2026-12-13/README.md`](../../../docs/range-tests/2026-12-13/README.md)
 — **use the Seeed A-03 PCB antenna**.
 
 ## Self-test commands
