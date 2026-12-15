@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Winch Remote v2.12</title>
+<title>Winch Remote v2.13</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap');
@@ -63,6 +63,8 @@ body {
 .calc-btn:hover { background: #7B1FA2 !important; }
 .settings-btn { background: #607D8B !important; }
 .settings-btn:hover { background: #455A64 !important; }
+.docs-btn { background: #00897B !important; }
+.docs-btn:hover { background: #00695C !important; }
 .setgps-btn { background: #455A64 !important; }
 .setgps-btn:hover:not(:disabled) { background: #37474F !important; }
 .setgps-btn.gps-set { background: #00897B !important; }
@@ -268,7 +270,7 @@ body {
 .state-linestate { transform: scale(0.85); transform-origin: center; margin-top: 6px; width: 100%; text-align: center; }
 
 /* ── Calculator overlay ──────────────────────────────────────────────────── */
-#calcOverlay, #settingsOverlay {
+#calcOverlay, #settingsOverlay, #docsOverlay {
   display: none;
   position: fixed;
   inset: 0;
@@ -277,7 +279,34 @@ body {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
-#calcOverlay.visible, #settingsOverlay.visible { display: block; }
+#calcOverlay.visible, #settingsOverlay.visible, #docsOverlay.visible { display: block; }
+.docs-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  font-family: 'DM Mono', monospace;
+  color: #aabbcc;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.docs-wrap h2 { font-size: 16px; color: #c8ddf0; font-weight: 500; margin: 26px 0 8px; }
+.docs-wrap h3 { font-size: 14px; color: #8fb3d6; font-weight: 500; margin: 18px 0 6px; }
+.docs-wrap p  { margin: 0 0 10px; }
+.docs-wrap ul, .docs-wrap ol { margin: 0 0 10px; padding-left: 20px; }
+.docs-wrap li { margin-bottom: 4px; }
+.docs-wrap b  { color: #e0ecf8; font-weight: 500; }
+.docs-wrap table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 13px; }
+.docs-wrap td { padding: 7px 6px; border-bottom: 1px solid #1a2a3a; vertical-align: top; }
+.docs-wrap td:first-child { color: #e0ecf8; white-space: nowrap; width: 38%; }
+.docs-note {
+  background: #0d1520;
+  border: 1px solid #1a2a3a;
+  border-left: 3px solid #FF9800;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+}
+.docs-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .settings-wrap {
   max-width: 480px;
   margin: 0 auto;
@@ -463,7 +492,7 @@ body {
 <body>
 <div class="main-content">
   <div class="header">
-    <h1>🪂 Winch Remote <span style="font-size:10px;color:#888;">v2.12</span></h1>
+    <h1>🪂 Winch Remote <span style="font-size:10px;color:#888;">v2.13</span></h1>
     <div class="controls">
       <span class="status-dot" id="winchDot"></span><span class="status" id="status">Winch</span>
       <span class="status-dot" id="xctDot"></span><span class="status" id="xctStatus">GPS</span>
@@ -474,6 +503,7 @@ body {
       <button onclick="toggleLog()" id="logBtn" class="log-btn">Start Log</button>
       <button onclick="showCalc()" class="calc-btn">Calc</button>
       <button onclick="showSettings()" class="settings-btn">Setup</button>
+      <button onclick="showDocs()" class="docs-btn">Docs</button>
       <button onclick="toggleFullscreen()" class="fullscreen-btn" id="fullscreenBtn">⛶ Full</button>
     </div>
   </div>
@@ -583,15 +613,6 @@ body {
         </div>
       </div>
 
-      <!-- Controller temp -->
-      <div class="standard-card">
-        <div class="standard-label">Ctrl Temp</div>
-        <div>
-          <span class="standard-value" id="temp">-</span>
-          <span class="standard-unit">°C</span>
-        </div>
-      </div>
-
       <!-- Battery: Winch + Remote combined -->
       <div class="standard-card">
         <div class="standard-label">BATTERY</div>
@@ -614,6 +635,15 @@ body {
         </div>
       </div>
 
+      <!-- Controller temp -->
+      <div class="standard-card">
+        <div class="standard-label">Ctrl Temp</div>
+        <div>
+          <span class="standard-value" id="temp">-</span>
+          <span class="standard-unit">°C</span>
+        </div>
+      </div>
+
       <!-- Winch voltage (placeholder until telemetry wired up) -->
       <div class="standard-card">
         <div class="standard-label">Winch Voltage</div>
@@ -633,7 +663,7 @@ body {
       <button class="calc-back" onclick="hideCalc()">← Back</button>
       <div class="calc-title-wrap">
         <div class="calc-title">Tow Calculator</div>
-        <div class="calc-subtitle">PARAWINCH / SIM · v2.12</div>
+        <div class="calc-subtitle">PARAWINCH / SIM · v2.13</div>
       </div>
     </div>
 
@@ -746,6 +776,82 @@ body {
     <div class="settings-buttons">
       <button class="btn-save" onclick="saveConfig()">Save to Winch</button>
     </div>
+  </div>
+</div>
+
+<!-- ── Docs overlay ───────────────────────────────────────────────────────── -->
+<div id="docsOverlay">
+  <div class="docs-wrap">
+    <div class="calc-header">
+      <button class="calc-back" onclick="hideDocs()">← Back</button>
+      <div class="calc-title-wrap">
+        <div class="calc-title">Docs</div>
+        <div class="calc-subtitle">PARAWINCH · v2.13</div>
+      </div>
+    </div>
+
+    <h2>Using the remote</h2>
+    <p>Applies to the new Ikoka Nano remote. The old remote has the same buttons
+    and state sounds, but no sleep gesture: it wakes on any button press.</p>
+
+    <h3>Buttons</h3>
+    <table>
+      <tr><td>UP</td><td>One state up (0 → 6). Press one at a time — two very fast presses count as nothing.</td></tr>
+      <tr><td>DOWN</td><td>One state down. Acts a moment after you let go.</td></tr>
+      <tr><td>DOWN double-click</td><td><b>Emergency: straight to 0.</b></td></tr>
+    </table>
+    <p>Every press is sent to the winch and must be confirmed. You hear the
+    change sound right away, and again when the winch confirms. The
+    <b>beeps per second always follow the confirmed state</b> — trust those.
+    If the winch does not answer after 3 tries, the beeps stay on the old state.</p>
+
+    <h3>Sounds</h3>
+    <table>
+      <tr><td>Beeps per second</td><td>= the state. 3 beeps = state 3. State 0 is silent.</td></tr>
+      <tr><td>Rising sweep</td><td>State went up.</td></tr>
+      <tr><td>Falling sweep</td><td>State went down.</td></tr>
+      <tr><td>Short warble</td><td>Entered state 1.</td></tr>
+      <tr><td>Long falling tone</td><td>Back to 0.</td></tr>
+      <tr><td>Short tick</td><td>Button registered.</td></tr>
+    </table>
+
+    <h3>Sleep (turn off)</h3>
+    <div class="docs-note">Only possible at <b>state 0</b>, confirmed by the winch.
+    At any other state, holding DOWN is just a normal DOWN press.</div>
+    <ol>
+      <li>Hold <b>DOWN for 10 seconds</b>.</li>
+      <li>A <b>constant harsh alarm</b> starts and lasts 2 seconds.</li>
+      <li>While it sounds, <b>double-click UP</b>.</li>
+      <li>The sleep sound plays and the remote turns off.</li>
+    </ol>
+    <p>Do nothing during the alarm and the remote simply stays on at 0. UP
+    presses during or just after the alarm never change the state.</p>
+
+    <h3>Wake (turn on)</h3>
+    <ol>
+      <li>Hold <b>DOWN for 5 seconds</b> — it is silent while you hold.</li>
+      <li>The welcome rhythm plays: <b>da-da-da-DAA</b>. Let go.</li>
+      <li>The remote is on at state 0 and works normally.</li>
+    </ol>
+    <p>A short press does nothing — it goes straight back to sleep. UP does
+    nothing while asleep, and plugging in USB does not wake it. The small reset
+    button on the board always starts it.</p>
+
+    <h3>Auto sleep</h3>
+    <p>After <b>30 minutes at state 0</b> without a button press or anything
+    from the phone, the remote turns itself off. Above state 0 it never sleeps.
+    The countdown is shown next to the status in the header (seconds in the last
+    minute).</p>
+
+    <h2>What the app shows</h2>
+    <table>
+      <tr><td><span class="docs-dot" style="background:#4CAF50"></span>Winch</td><td>Connected, data arriving.</td></tr>
+      <tr><td><span class="docs-dot" style="background:#FF9800"></span>No data</td><td>Connected but nothing received for 5 s. After 15 s the app reconnects by itself.</td></tr>
+      <tr><td><span class="docs-dot" style="background:#555"></span>Remote asleep</td><td>The remote turned itself off. It reconnects by itself when woken.</td></tr>
+      <tr><td><span class="docs-dot" style="background:#f44336"></span>Winch...</td><td>Not connected, trying to reconnect.</td></tr>
+      <tr><td>sleep 25m</td><td>Time until auto sleep.</td></tr>
+      <tr><td>boot: …</td><td>Shown for 30 s after connecting: why the remote last started. <b>wake button</b> or <b>power-on</b> is normal; <b>watchdog</b> or <b>crash</b> means it restarted on its own.</td></tr>
+    </table>
   </div>
 </div>
 
@@ -912,6 +1018,8 @@ function showSettings() {
   document.getElementById('settingsOverlay').classList.add('visible');
 }
 function hideSettings() { document.getElementById('settingsOverlay').classList.remove('visible'); }
+function showDocs() { document.getElementById('docsOverlay').classList.add('visible'); }
+function hideDocs() { document.getElementById('docsOverlay').classList.remove('visible'); }
 
 let cfgSeq = 0;
 function saveConfig() {
@@ -1118,7 +1226,7 @@ function downloadCSV() {
   const eff      = energyWh > 0 ? (maxAltGain / energyWh).toFixed(0) : 'N/A';
   const dateStr  = logStart.toISOString().slice(0,19).replace('T',' ');
   const summary  = [
-    '# App version: v2.12',
+    '# App version: v2.13',
     '# Remote boot reason: ' + (cv.bootReason !== undefined ? (BOOT_REASONS[cv.bootReason] || cv.bootReason) : 'n/a'),
     '# Flight: ' + dateStr,
     '# Duration: ' + duration + 's',
@@ -1138,7 +1246,7 @@ function downloadCSV() {
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
   a.href     = url;
-  a.download = 'winch_v2.12_' + logStart.toISOString().slice(0,19).replace(/[T:]/g,'-') + '.csv';
+  a.download = 'winch_v2.13_' + logStart.toISOString().slice(0,19).replace(/[T:]/g,'-') + '.csv';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
